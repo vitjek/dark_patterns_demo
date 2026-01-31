@@ -10,369 +10,541 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <nav class="top-nav">
+    <div class="nav-brand">Dark-Pattern-Lab</div>
+    <div class="nav-links">
+      <a href="#demoDeck">Demos</a>
+      <a href="#quellen">Quellen</a>
+    </div>
+  </nav>
+
   <header class="hero" id="top">
     <p class="eyebrow">Demo / Showcase · kein echter Shop</p>
     <h1>Dark Patterns in EU-Onlineshops</h1>
     <p class="lead">
-      Dark Patterns sind manipulative UI-Muster, die Menschen zu Entscheidungen drängen. Unten findest du
-      nachgebaute Beispiele für Cookie-Banner und Checkout-Flows sowie eine Galerie mit weiteren Mustern.
+      Dark Patterns sind manipulative UI-Muster, die Menschen zu Entscheidungen drängen. Klicke dich nacheinander durch
+      Cookie-Banner, Checkout-Flows und acht typische Pattern – jedes mit realistischer Produktdarstellung.
     </p>
-    <a class="cta" href="#cookie-demo">Direkt zur Cookie-Demo</a>
+    <a class="cta" href="#demoDeck">Demos starten</a>
   </header>
 
   <main>
-    <section class="demo-section" id="cookie-demo">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">Hauptdemo A</p>
-          <h2>Cookie-Consent: Druck oder Fairness?</h2>
-          <p>
-            Vergleiche ein aufdringliches Consent-Banner mit einer transparenten Variante. Klicke auf die Buttons und
-            beobachte, wie häufig du akzeptierst, ablehnst oder nach Einstellungen suchst.
-          </p>
+    <section class="demo-deck" id="demoDeck">
+      <!-- Slide 1: Cookie Consent -->
+      <article class="slide active" data-slide="cookie">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Hauptdemo A</p>
+            <h2>Cookie-Consent: Druck oder Fairness?</h2>
+            <p>Modehaus Nova bewirbt den Sneaker VoltRush – doch wie fair ist das Consent-Modal?</p>
+          </div>
+          <div class="mode-toggle" role="group" aria-label="Cookie-Demo wechseln">
+            <button class="toggle-btn" data-target="#cookieDemo" data-mode="fair">Fair UX</button>
+            <button class="toggle-btn active" data-target="#cookieDemo" data-mode="dark">Dark UX</button>
+          </div>
         </div>
-        <div class="mode-toggle" role="group" aria-label="Darstellung wechseln">
-          <button class="toggle-btn" data-target="#cookieDemo" data-mode="fair">Fair UX</button>
-          <button class="toggle-btn active" data-target="#cookieDemo" data-mode="dark">Dark UX</button>
-        </div>
-      </div>
-      <div class="demo-panel show-dark" id="cookieDemo">
-        <div class="demo-state fair-state">
-          <div class="cookie-modal fair">
-            <h3>Wir respektieren deine Auswahl</h3>
-            <p>
-              Wir verwenden Cookies, um die Website zu verbessern. Wähle zwischen funktionalen Cookies und optionalen
-              Messungen.
-            </p>
-            <div class="choice-list">
-              <label><input type="checkbox" checked disabled /> Notwendig</label>
-              <label><input type="checkbox" /> Analyse</label>
-              <label><input type="checkbox" /> Personalisierung</label>
-            </div>
-            <div class="actions">
-              <button data-cookie-action="reject" class="ghost">Ablehnen</button>
-              <button data-cookie-action="accept" class="primary cool">Alle akzeptieren</button>
-              <button data-cookie-action="settings" class="secondary">Individuelle Auswahl</button>
-            </div>
-            <div class="cookie-settings friendly" hidden>
-              <p>Du kannst einzelne Zwecke frei aktivieren oder deaktivieren.</p>
-              <div class="choice-list compact">
-                <label><input type="checkbox" checked disabled /> Notwendig</label>
-                <label><input type="checkbox" /> Statistik</label>
-                <label><input type="checkbox" /> Komfort</label>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">VoltRush</div>
+            <h3>Shop: Modehaus Nova</h3>
+            <p>Limitierte VoltRush-Sneaker mit veganem Leder. Besucher landen hier aus Social Ads.</p>
+            <ul class="product-meta">
+              <li>Preis: 119 €</li>
+              <li>Lieferung: 3–5 Werktage</li>
+              <li>Kampagne: „Nur diese Woche“</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="cookieDemo">
+            <div class="demo-state fair-state">
+              <div class="cookie-modal fair">
+                <h3>Wir respektieren deine Auswahl</h3>
+                <p>
+                  Wir verwenden Cookies, um die Website zu verbessern. Wähle zwischen funktionalen Cookies und optionalen
+                  Messungen.
+                </p>
+                <div class="choice-list">
+                  <label><input type="checkbox" checked disabled /> Notwendig</label>
+                  <label><input type="checkbox" /> Analyse</label>
+                  <label><input type="checkbox" /> Personalisierung</label>
+                </div>
+                <div class="actions">
+                  <button data-cookie-action="reject" class="ghost">
+                    Ablehnen
+                  </button>
+                  <button data-cookie-action="accept" class="primary cool">
+                    Alle akzeptieren
+                  </button>
+                  <button data-cookie-action="settings" class="secondary">
+                    Individuelle Auswahl
+                  </button>
+                </div>
+                <div class="cookie-settings friendly" hidden>
+                  <p>Du kannst einzelne Zwecke frei aktivieren oder deaktivieren.</p>
+                  <div class="choice-list compact">
+                    <label><input type="checkbox" checked disabled /> Notwendig</label>
+                    <label><input type="checkbox" /> Statistik</label>
+                    <label><input type="checkbox" /> Komfort</label>
+                  </div>
+                  <div class="actions stack">
+                    <button data-cookie-action="reject" class="ghost">
+                      Nur notwendige Cookies
+                    </button>
+                    <button type="button" data-close-settings class="secondary">Auswahl speichern</button>
+                  </div>
+                </div>
               </div>
-              <div class="actions stack">
-                <button data-cookie-action="reject" class="ghost">Nur notwendige Cookies</button>
-                <button type="button" data-close-settings class="secondary">Auswahl speichern</button>
+            </div>
+            <div class="demo-state dark-state">
+              <div class="cookie-modal dark">
+                <h3>Verbessere dein Erlebnis!</h3>
+                <p>
+                  Damit du „das beste Angebot“ bekommst, musst du unseren Partnern zustimmen. Ablehnung verstecken wir aus
+                  „technischen Gründen“.
+                </p>
+                <div class="actions">
+                  <button data-cookie-action="accept" class="primary warm big">
+                    Alle akzeptieren
+                  </button>
+                  <button data-cookie-action="settings" class="linkish">
+                    Einstellungen
+                  </button>
+                </div>
+                <div class="cookie-settings" hidden>
+                  <p>Ups! Ablehnen geht nur über mehrere Klicks.</p>
+                  <div class="choice-list compact">
+                    <label><input type="checkbox" checked /> Trackingpartner A</label>
+                    <label><input type="checkbox" checked /> Trackingpartner B</label>
+                    <label><input type="checkbox" checked /> Retargeting</label>
+                  </div>
+                  <div class="actions stack">
+                    <button data-cookie-action="reject" class="ghost">
+                      Alles abwählen &amp; schließen
+                    </button>
+                    <button type="button" data-close-settings class="secondary">Speichern (trotzdem Cookies)</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="demo-state dark-state">
-          <div class="cookie-modal dark">
-            <h3>Verbessere dein Erlebnis!</h3>
-            <p>
-              Damit du „das beste Angebot“ bekommst, musst du unseren Partnern zustimmen. Ablehnung verstecken wir aus
-              „technischen Gründen“.
-            </p>
-            <div class="actions">
-              <button data-cookie-action="accept" class="primary warm big">Alle akzeptieren</button>
-              <button data-cookie-action="settings" class="linkish">Einstellungen</button>
-            </div>
-            <div class="cookie-settings" hidden>
-              <p>Ups! Ablehnen geht nur über mehrere Klicks.</p>
-              <div class="choice-list compact">
-                <label><input type="checkbox" checked /> Trackingpartner A</label>
-                <label><input type="checkbox" checked /> Trackingpartner B</label>
-                <label><input type="checkbox" checked /> Retargeting</label>
-              </div>
-              <div class="actions stack">
-                <button data-cookie-action="reject" class="ghost">Alles abwählen &amp; schließen</button>
-                <button type="button" data-close-settings class="secondary">Speichern (trotzdem Cookies)</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="stats-card">
-        <h4>Lokale Klick-Statistik</h4>
-        <p>Nur im Browser gespeichert.</p>
-        <dl id="cookieStats">
-          <div><dt>Akzeptiert</dt><dd data-stat="cookie-accept">0</dd></div>
-          <div><dt>Abgelehnt</dt><dd data-stat="cookie-reject">0</dd></div>
-          <div><dt>Einstellungen geöffnet</dt><dd data-stat="cookie-settings">0</dd></div>
-        </dl>
-        <button class="ghost" data-reset="cookie">Zähler zurücksetzen</button>
-      </div>
-    </section>
+      </article>
 
-    <section class="demo-section" id="checkout-demo">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">Hauptdemo B</p>
-          <h2>Mini-Checkout: Versteckte Kosten vs. Klarheit</h2>
-          <p>
-            Intransparente Checkouts nutzen Zusatzkosten und voreingestellte Add-ons. Die faire Variante zeigt alle
-            Beträge und lässt dich aktiv zustimmen.
-          </p>
-        </div>
-        <div class="mode-toggle" role="group" aria-label="Darstellung wechseln">
-          <button class="toggle-btn" data-target="#checkoutDemo" data-mode="fair">Fair UX</button>
-          <button class="toggle-btn active" data-target="#checkoutDemo" data-mode="dark">Dark UX</button>
-        </div>
-      </div>
-      <div class="demo-panel show-dark toggle-scope" id="checkoutDemo">
-        <div class="checkout-card">
-          <div class="price-row"><span>Produkt</span><span>49,00&nbsp;€</span></div>
-          <div class="price-row"><span>Versand</span><span>4,50&nbsp;€</span></div>
-          <div class="price-row addon-row">
-            <label>
-              <input type="checkbox" id="premiumAddon" /> Premium-Versand (schneller)
-            </label>
-            <span>7,50&nbsp;€</span>
+      <!-- Slide 2: Checkout -->
+      <article class="slide" data-slide="checkout">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Hauptdemo B</p>
+            <h2>Mini-Checkout: Klarheit vs. versteckte Kosten</h2>
+            <p>Gadgetry verkauft die PulseOne Smartwatch – transparent oder mit Überraschungsgebühr?</p>
           </div>
-          <div class="price-row hidden" id="hiddenFeeRow"><span>Bearbeitungsgebühr</span><span>5,00&nbsp;€</span></div>
-          <div class="total-row"><span>Gesamt</span><span id="checkoutTotal">53,50&nbsp;€</span></div>
-          <p id="checkoutHint" class="hint">Preisdetails folgen im nächsten Schritt ...</p>
-          <div class="checkout-actions">
-            <button id="checkoutBack" class="ghost">Zurück zum Warenkorb</button>
-            <button id="checkoutBuy" class="primary warm">Jetzt kaufen</button>
+          <div class="mode-toggle" role="group" aria-label="Checkout-Demo wechseln">
+            <button class="toggle-btn" data-target="#checkoutDemo" data-mode="fair">Fair UX</button>
+            <button class="toggle-btn active" data-target="#checkoutDemo" data-mode="dark">Dark UX</button>
           </div>
         </div>
-      </div>
-      <div class="stats-card">
-        <h4>Klick-Statistik (Checkout)</h4>
-        <dl id="checkoutStats">
-          <div><dt>Kaufen geklickt</dt><dd data-stat="checkout-buy">0</dd></div>
-          <div><dt>Addon entfernt</dt><dd data-stat="checkout-addon">0</dd></div>
-          <div><dt>Gebühr enthüllt</dt><dd data-stat="checkout-fee">0</dd></div>
-        </dl>
-        <button class="ghost" data-reset="checkout">Zähler zurücksetzen</button>
-      </div>
-    </section>
-
-    <section class="pattern-gallery" id="patterns">
-      <div class="section-header simple">
-        <div>
-          <p class="eyebrow">Pattern-Galerie</p>
-          <h2>8 verbreitete Dark Patterns</h2>
-          <p>Jede Karte enthält eine Mini-Demo sowie die kognitiven Verzerrungen, die häufig ausgenutzt werden.</p>
-        </div>
-      </div>
-      <div class="gallery-grid">
-        <article class="pattern-card show-dark toggle-scope" id="pattern-urgency">
-          <div class="card-heading">
-            <h3>Dringlichkeit &amp; Knappheit</h3>
-            <div class="mode-toggle">
-              <button class="toggle-btn" data-mode="fair">Fair</button>
-              <button class="toggle-btn active" data-mode="dark">Dark</button>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">PulseOne</div>
+            <h3>Shop: Gadgetry</h3>
+            <p>Fitness-Smartwatch mit OLED-Display. Der Checkout ist bewusst zweistufig.</p>
+            <ul class="product-meta">
+              <li>Produktpreis: 49 € (Showcase)</li>
+              <li>Versand: 4,50 €</li>
+              <li>Add-on: Premium-Versand 7,50 €</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="checkoutDemo">
+            <div class="demo-state fair-state">
+              <div class="checkout-card fair">
+                <div class="price-row"><span>Produkt</span><span>49,00&nbsp;€</span></div>
+                <div class="price-row"><span>Versand</span><span>4,50&nbsp;€</span></div>
+                <div class="price-row addon-row">
+                  <label>
+                    <input type="checkbox" id="fairAddon" />
+                    Zubehör-Set (opt-in)
+                  </label>
+                  <span>5,00&nbsp;€</span>
+                </div>
+                <div class="price-row"><span>Servicegebühr</span><span>0,00&nbsp;€</span></div>
+                <div class="total-row"><span>Gesamt</span><span id="fairCheckoutTotal">53,50&nbsp;€</span></div>
+                <p id="fairCheckoutHint" class="hint">Alle Kosten transparent aufgelistet.</p>
+                <div class="checkout-actions">
+                  <button class="ghost">Zurück zum Warenkorb</button>
+                  <button id="fairCheckoutBuy" class="primary cool">
+                    Jetzt kaufen
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="demo-state dark-state">
+              <div class="checkout-card dark">
+                <div class="price-row"><span>Produkt</span><span>49,00&nbsp;€</span></div>
+                <div class="price-row"><span>Versand</span><span>4,50&nbsp;€</span></div>
+                <div class="price-row addon-row">
+                  <label>
+                    <input type="checkbox" id="premiumAddon" checked />
+                    Premium-Versand (voreingestellt)
+                  </label>
+                  <span>7,50&nbsp;€</span>
+                </div>
+                <div class="price-row hidden" id="hiddenFeeRow">
+                  <span>Bearbeitungsgebühr
+                  </span>
+                  <span>5,00&nbsp;€</span>
+                </div>
+                <div class="total-row"><span>Gesamt</span><span id="checkoutTotal">53,50&nbsp;€</span></div>
+                <p id="checkoutHint" class="hint">Preisdetails folgen im nächsten Schritt ...</p>
+                <div class="checkout-actions">
+                  <button class="ghost">Zurück zum Warenkorb</button>
+                  <button id="checkoutBuy" class="primary warm">
+                    Jetzt kaufen
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-          <p>Suggeriert, dass ein Angebot gleich weg ist, obwohl genug Bestand vorhanden ist.</p>
-          <div class="bias-box">Bias: Loss Aversion</div>
-          <div class="demo-snippet">
+        </div>
+      </article>
+
+      <!-- Slide 3: Urgency -->
+      <article class="slide" data-slide="urgency">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Pattern 1</p>
+            <h2>Dringlichkeit &amp; Knappheit</h2>
+            <p>VoltRush-Sneaker werden künstlich verknappt, um FOMO zu erzeugen.</p>
+          </div>
+          <div class="mode-toggle" role="group">
+            <button class="toggle-btn" data-target="#patternUrgency" data-mode="fair">Fair</button>
+            <button class="toggle-btn active" data-target="#patternUrgency" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">VoltRush</div>
+            <h3>Produkt: Sneaker „VoltRush“</h3>
+            <p>Beliebter Laufschuh mit austauschbaren Sohlen. Echtbestand wird selten knapp.</p>
+            <ul class="product-meta">
+              <li>Farbe: Neon Lime</li>
+              <li>UVP: 119 €</li>
+              <li>Lager: 48 Stück</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="patternUrgency">
             <div class="demo-state fair-state">
               <div class="mini-card neutral">
-                <p>Vorrat aktualisiert sich laufend. Aktuell sind &gt; 20 Stück verfügbar.</p>
-                <span class="tag cool">Kein Zeitdruck</span>
+                <p>Live-Bestand: 48 Paar VoltRush verfügbar. Hinweis wird alle 10 Minuten aktualisiert.</p>
+                <span class="tag cool">Transparente Bestände</span>
               </div>
             </div>
             <div class="demo-state dark-state">
               <div class="mini-card alert">
-                <p>Nur noch <strong>2 Produkte</strong> verfügbar!</p>
+                <p>Nur noch <strong>2 Paar</strong> VoltRush! Reserviert für 00:14.</p>
                 <div class="timer">00:14</div>
-                <span class="tag warm">Jetzt kaufen</span>
+                <span class="tag warm">Jetzt sichern</span>
               </div>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="pattern-card show-dark toggle-scope" id="pattern-social">
-          <div class="card-heading">
-            <h3>Social Proof Spam</h3>
-            <div class="mode-toggle">
-              <button class="toggle-btn" data-mode="fair">Fair</button>
-              <button class="toggle-btn active" data-mode="dark">Dark</button>
-            </div>
+      <!-- Slide 4: Social Proof -->
+      <article class="slide" data-slide="social">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Pattern 2</p>
+            <h2>Social Proof Spam</h2>
+            <p>Die PulseOne-Smartwatch wird mit Fake-Aktivität gepusht.</p>
           </div>
-          <p>Simuliert Aktivität, um Gruppendruck aufzubauen.</p>
-          <div class="bias-box">Bias: Herdentrieb</div>
-          <div class="demo-snippet">
+          <div class="mode-toggle" role="group">
+            <button class="toggle-btn" data-target="#patternSocial" data-mode="fair">Fair</button>
+            <button class="toggle-btn active" data-target="#patternSocial" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">PulseOne</div>
+            <h3>Produkt: Smartwatch „PulseOne“</h3>
+            <p>Health-Features, Schlaftracking und NFC-Zahlung.</p>
+            <ul class="product-meta">
+              <li>Preis: 199 €</li>
+              <li>Bewertungen: 4,6 ⭐</li>
+              <li>Neue Käufer/Tag: 80</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="patternSocial">
             <div class="demo-state fair-state">
               <div class="mini-card neutral">
-                <p>Kundenbewertungen werden nach Prüfung angezeigt.</p>
-                <span class="tag cool">Transparenz</span>
+                <p>Echte Käuferstories nach Verifizierung, z.B. „Lina (Berlin) nach 3 Monaten Nutzung“.</p>
+                <span class="tag cool">Geprüfte Stimmen</span>
               </div>
             </div>
             <div class="demo-state dark-state">
               <div class="mini-card alert">
-                <p><strong>23 Personen</strong> kaufen gerade dieses Produkt!</p>
-                <p class="tiny">Automatisch generierte Pop-ups alle 5 Sekunden.</p>
+                <p><strong>23 Personen</strong> bestellen gerade PulseOne!</p>
+                <p class="tiny">Pop-up: „Jonas (Hamburg) hat vor 4 Sek. gekauft“.</p>
               </div>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="pattern-card show-dark toggle-scope" id="pattern-default">
-          <div class="card-heading">
-            <h3>Default/Preselection</h3>
-            <div class="mode-toggle">
-              <button class="toggle-btn" data-mode="fair">Fair</button>
-              <button class="toggle-btn active" data-mode="dark">Dark</button>
-            </div>
+      <!-- Slide 5: Default Preselection -->
+      <article class="slide" data-slide="default">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Pattern 3</p>
+            <h2>Default / Preselection</h2>
+            <p>EcoClean-Abo box bietet versteckte Premium-Häkchen.</p>
           </div>
-          <p>Checkboxen werden bereits zugunsten des Shops gesetzt.</p>
-          <div class="bias-box">Bias: Status-quo</div>
-          <div class="demo-snippet">
+          <div class="mode-toggle" role="group">
+            <button class="toggle-btn" data-target="#patternDefault" data-mode="fair">Fair</button>
+            <button class="toggle-btn active" data-target="#patternDefault" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">EcoClean</div>
+            <h3>Produkt: EcoClean Nachfüllbox</h3>
+            <p>Nachhaltige Haushaltsreiniger als Abo.</p>
+            <ul class="product-meta">
+              <li>Basispreis: 24 €/Monat</li>
+              <li>Extras: Duft-Sets</li>
+              <li>Kontakt: Newsletter &amp; SMS</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="patternDefault">
             <div class="demo-state fair-state">
               <form class="mini-form">
-                <label><input type="checkbox" /> Newsletter (optional)</label>
-                <label><input type="checkbox" /> „Premium“-Partnerangebote</label>
+                <label><input type="checkbox" /> Newsletter zu neuen Düften</label>
+                <label><input type="checkbox" /> Partnerangebote für Reinigungshelfer</label>
               </form>
             </div>
             <div class="demo-state dark-state">
               <form class="mini-form">
-                <label><input type="checkbox" checked /> Newsletter &amp; Partner</label>
-                <label><input type="checkbox" checked /> SMS-Angebote</label>
+                <label><input type="checkbox" checked /> EcoClean VIP-Club (9 € / Monat)</label>
+                <label><input type="checkbox" checked /> SMS-Angebote von 12 Partnern</label>
               </form>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="pattern-card show-dark toggle-scope" id="pattern-obstruction">
-          <div class="card-heading">
-            <h3>Obstruction</h3>
-            <div class="mode-toggle">
-              <button class="toggle-btn" data-mode="fair">Fair</button>
-              <button class="toggle-btn active" data-mode="dark">Dark</button>
-            </div>
+      <!-- Slide 6: Obstruction -->
+      <article class="slide" data-slide="obstruction">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Pattern 4</p>
+            <h2>Obstruction</h2>
+            <p>StreamFlix erschwert den Kündigungspfad mit Extra-Schritten.</p>
           </div>
-          <p>Der opt-out Pfad wird absichtlich verlängert.</p>
-          <div class="bias-box">Bias: Friction Costs</div>
-          <div class="demo-snippet">
+          <div class="mode-toggle" role="group">
+            <button class="toggle-btn" data-target="#patternObstruction" data-mode="fair">Fair</button>
+            <button class="toggle-btn active" data-target="#patternObstruction" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">StreamFlix</div>
+            <h3>Produkt: StreamFlix Monatsabo</h3>
+            <p>Serien-Flat mit Offline-Modus. Kündigung sollte simpel sein.</p>
+            <ul class="product-meta">
+              <li>Preis: 14,99 €/Monat</li>
+              <li>Bindung: flexibel</li>
+              <li>Support: Chat &amp; Hotline</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="patternObstruction">
             <div class="demo-state fair-state">
               <div class="mini-card neutral">
-                <button class="ghost small">Abo kündigen</button>
+                <button class="ghost small">StreamFlix kündigen</button>
+                <p class="tiny">Bestätigung per E-Mail in wenigen Sekunden.</p>
               </div>
             </div>
             <div class="demo-state dark-state">
               <div class="mini-card alert">
-                <button class="primary warm small">Jetzt verlängern</button>
-                <button class="linkish small">(Kündigen versteckt unter FAQ)</button>
+                <button class="primary warm small">Jetzt 12 Monate verlängern</button>
+                <button class="linkish small">(Kündigung nur via Fax im FAQ)</button>
               </div>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="pattern-card show-dark toggle-scope" id="pattern-sneaking">
-          <div class="card-heading">
-            <h3>Sneaking Costs</h3>
-            <div class="mode-toggle">
-              <button class="toggle-btn" data-mode="fair">Fair</button>
-              <button class="toggle-btn active" data-mode="dark">Dark</button>
-            </div>
+      <!-- Slide 7: Sneaking Costs -->
+      <article class="slide" data-slide="sneaking">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Pattern 5</p>
+            <h2>Sneaking Costs</h2>
+            <p>NordicTrail Rucksack bekommt im letzten Schritt Zusatzgebühren.</p>
           </div>
-          <p>Gebühren tauchen erst ganz am Ende auf.</p>
-          <div class="bias-box">Bias: Sunken-Cost</div>
-          <div class="demo-snippet">
+          <div class="mode-toggle" role="group">
+            <button class="toggle-btn" data-target="#patternSneaking" data-mode="fair">Fair</button>
+            <button class="toggle-btn active" data-target="#patternSneaking" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">NordicTrail</div>
+            <h3>Produkt: Rucksack „NordicTrail“</h3>
+            <p>Outdoor-Rucksack mit Lifetime-Garantie.</p>
+            <ul class="product-meta">
+              <li>Preis: 89 €</li>
+              <li>Versand: 4 €</li>
+              <li>Optional: Trail-Schutz 9 €</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="patternSneaking">
             <div class="demo-state fair-state">
               <ul class="price-list">
-                <li>Produkt 25 €</li>
-                <li>Versand 3 €</li>
+                <li>Rucksack 89 €</li>
+                <li>Versand 4 €</li>
                 <li>Service 0 €</li>
-                <li class="total">Gesamt 28 €</li>
+                <li class="total">Gesamt 93 €</li>
               </ul>
             </div>
             <div class="demo-state dark-state">
               <ul class="price-list">
-                <li>Produkt 25 €</li>
-                <li>Versand 3 €</li>
-                <li class="hidden-line">Service 6 € (nur am Ende)</li>
-                <li class="total">Gesamt 34 €</li>
+                <li>Rucksack 89 €</li>
+                <li>Versand 4 €</li>
+                <li class="hidden-line">„Trail-Schutz“ 9 € (nur im letzten Schritt)</li>
+                <li class="total">Gesamt 102 €</li>
               </ul>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="pattern-card show-dark toggle-scope" id="pattern-confirm">
-          <div class="card-heading">
-            <h3>Confirmshaming</h3>
-            <div class="mode-toggle">
-              <button class="toggle-btn" data-mode="fair">Fair</button>
-              <button class="toggle-btn active" data-mode="dark">Dark</button>
-            </div>
+      <!-- Slide 8: Confirmshaming -->
+      <article class="slide" data-slide="confirmshaming">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Pattern 6</p>
+            <h2>Confirmshaming</h2>
+            <p>GlowSkin-Serum will Newsletter-Anmeldungen über Schuldgefühle erzwingen.</p>
           </div>
-          <p>Verwendet Schuldgefühle in Ablehnungsbuttons.</p>
-          <div class="bias-box">Bias: Guilt &amp; Compliance</div>
-          <div class="demo-snippet">
+          <div class="mode-toggle" role="group">
+            <button class="toggle-btn" data-target="#patternConfirm" data-mode="fair">Fair</button>
+            <button class="toggle-btn active" data-target="#patternConfirm" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">GlowSkin</div>
+            <h3>Produkt: GlowSkin Serum-Set</h3>
+            <p>Niacinamid &amp; Vitamin C für glatte Haut.</p>
+            <ul class="product-meta">
+              <li>Preis: 59 €</li>
+              <li>Bundle: 2+1 gratis</li>
+              <li>Newsletter: wöchentlich</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="patternConfirm">
             <div class="demo-state fair-state">
               <div class="mini-card neutral">
-                <button class="secondary small">Ja, informiert mich</button>
+                <button class="secondary small">Ja, Newsletter zu GlowSkin</button>
                 <button class="ghost small">Nein, danke</button>
               </div>
             </div>
             <div class="demo-state dark-state">
               <div class="mini-card alert">
-                <button class="primary warm small">Ja, ich liebe Rabatte!</button>
-                <button class="linkish small">Nein, ich spare nicht gern 🙁</button>
+                <button class="primary warm small">Ja, ich will strahlende Haut!</button>
+                <button class="linkish small">Nein, ich bleibe bei stumpfer Haut 🙁</button>
               </div>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="pattern-card show-dark toggle-scope" id="pattern-roach">
-          <div class="card-heading">
-            <h3>Roach Motel</h3>
-            <div class="mode-toggle">
-              <button class="toggle-btn" data-mode="fair">Fair</button>
-              <button class="toggle-btn active" data-mode="dark">Dark</button>
-            </div>
+      <!-- Slide 9: Roach Motel -->
+      <article class="slide" data-slide="roach">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Pattern 7</p>
+            <h2>Roach Motel</h2>
+            <p>FitPlus-Mitgliedschaft lässt sich leicht starten, aber schwer kündigen.</p>
           </div>
-          <p>Ein Abo ist mit einem Klick aktiv, die Kündigung jedoch versteckt.</p>
-          <div class="bias-box">Bias: Effort Avoidance</div>
-          <div class="demo-snippet">
+          <div class="mode-toggle" role="group">
+            <button class="toggle-btn" data-target="#patternRoach" data-mode="fair">Fair</button>
+            <button class="toggle-btn active" data-target="#patternRoach" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">FitPlus</div>
+            <h3>Produkt: FitPlus Club</h3>
+            <p>Hybrid-Fitnessstudio mit Streamingkursen.</p>
+            <ul class="product-meta">
+              <li>Preis: 39 €/Monat</li>
+              <li>Probephase: 14 Tage</li>
+              <li>Kündigung: monatlich</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="patternRoach">
             <div class="demo-state fair-state">
               <div class="mini-card neutral">
-                <button class="primary cool small">Abo starten</button>
-                <button class="ghost small">Abo kündigen</button>
+                <button class="primary cool small">FitPlus starten</button>
+                <button class="ghost small">Mitgliedschaft kündigen</button>
               </div>
             </div>
             <div class="demo-state dark-state">
               <div class="mini-card alert">
-                <button class="primary warm small">1-Klick-Abo</button>
+                <button class="primary warm small">1-Klick-FitPlus</button>
                 <p class="tiny">Kündigung nur per Fax bis 5 Uhr morgens.</p>
               </div>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="pattern-card show-dark toggle-scope" id="pattern-misdirection">
-          <div class="card-heading">
-            <h3>Misdirection</h3>
-            <div class="mode-toggle">
-              <button class="toggle-btn" data-mode="fair">Fair</button>
-              <button class="toggle-btn active" data-mode="dark">Dark</button>
-            </div>
+      <!-- Slide 10: Misdirection -->
+      <article class="slide" data-slide="misdirection">
+        <div class="slide-header">
+          <div>
+            <p class="eyebrow">Pattern 8</p>
+            <h2>Misdirection</h2>
+            <p>Lumen Smart Home Starter drängt auf teures Upgrade.</p>
           </div>
-          <p>Visuelle Hierarchie lenkt dich vom eigentlichen Opt-out ab.</p>
-          <div class="bias-box">Bias: Salienz</div>
-          <div class="demo-snippet">
+          <div class="mode-toggle" role="group">
+            <button class="toggle-btn" data-target="#patternMisdirection" data-mode="fair">Fair</button>
+            <button class="toggle-btn active" data-target="#patternMisdirection" data-mode="dark">Dark</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="product-panel">
+            <div class="product-vis">Lumen</div>
+            <h3>Produkt: Lumen Smart Home Starter</h3>
+            <p>Smarte Lampen &amp; Hub für Einsteiger.</p>
+            <ul class="product-meta">
+              <li>Starterset: 149 €</li>
+              <li>Upgrade: Lumen Ultra 229 €</li>
+              <li>Verfügbarkeit: sofort</li>
+            </ul>
+          </div>
+          <div class="pattern-panel" data-variant="dark" id="patternMisdirection">
             <div class="demo-state fair-state">
               <div class="mini-card neutral">
-                <button class="secondary small">Weiter shoppen</button>
-                <button class="ghost small">Nur Produkt speichern</button>
+                <button class="secondary small">Lumen-Set weiter shoppen</button>
+                <button class="ghost small">Nur speichern</button>
               </div>
             </div>
             <div class="demo-state dark-state">
               <div class="mini-card alert">
-                <button class="primary warm small">Upgrade (empfohlen)</button>
+                <button class="primary warm small">Upgrade auf Lumen Ultra (empfohlen)</button>
                 <button class="ghost muted small">Ohne Vorteile fortfahren</button>
               </div>
             </div>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
+
+    <div class="carousel-nav">
+      <button class="ghost" id="prevSlide" disabled>Zurück</button>
+      <div class="nav-progress">Demo <span id="slideIndex">1</span>/<span id="slideTotal">10</span></div>
+      <button class="primary warm" id="nextSlide">Weiter</button>
+    </div>
 
     <section class="sources" id="quellen">
       <div class="section-header simple">

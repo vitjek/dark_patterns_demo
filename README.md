@@ -6,7 +6,8 @@ Eine statische, frontend-only Demo zum Thema **Dark Patterns in EU-Onlineshops**
 
 - Cookie-Consent-Vergleich inklusive lokaler Klickzähler (Accept/Reject/Settings)
 - Mini-Checkout mit versteckten Gebühren vs. fairer Darstellung, inklusive lokaler Counter
-- Pattern-Galerie mit „Fair UX“/„Dark UX“-Toggle und Bias-Boxen
+- Pattern-Galerie mit „Fair UX“/„Dark UX“-Toggle, Bias-Boxen und realen Produktbeispielen
+- Lineares Demo-Deck (Cookie, Checkout + 8 Patterns) mit globalen Weiter/Zurück-Buttons und Sticky-Navigation
 - Quellen- und Glossarbereich zur schnellen Einordnung
 
 ## Nutzung
