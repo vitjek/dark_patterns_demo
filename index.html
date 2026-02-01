@@ -10,6 +10,16 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="intro-overlay" aria-hidden="true">
+    <div class="intro-canvas" id="introCanvas"></div>
+    <div class="intro-text">
+      <p class="eyebrow">Demo</p>
+      <h1>Dark Patterns</h1>
+      <p>Interaktive Showcase mit Cookie-Bannern, Checkouts &amp; Pattern-Galerie</p>
+      <button id="introSkip" class="primary warm">Jetzt entdecken</button>
+    </div>
+  </div>
+
   <nav class="top-nav">
     <div class="nav-brand">Dark-Pattern-Lab</div>
     <div class="nav-links">
@@ -623,6 +633,7 @@
     <p>Erstellt als Demo für Dark-Pattern-Aufklärung · <a href="#top">Zurück nach oben</a></p>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.161.0/three.min.js" integrity="sha512-2oaoG99nmCaTKty+O+kO5OVwOB1p5MNDoAuCEi0aKBslZx2drXr/7EQo1leChX2NDSSSX5QZnIcXtNCmieYwLg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="script.js" defer></script>
 </body>
 </html>
