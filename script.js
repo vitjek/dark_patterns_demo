@@ -198,7 +198,7 @@ const initialSlideState = {
 const slides = [
   {
     id: "cookie",
-    eyebrow: "Hauptdemo A",
+    eyebrow: "Pattern 1",
     title: "Cookie-Consent: Druck oder Fairness?",
     description: "Modehaus Nova bewirbt den Sneaker VoltRush – doch wie fair ist das Consent-Modal?",
     product: {
@@ -327,7 +327,7 @@ const slides = [
   },
   {
     id: "checkout",
-    eyebrow: "Hauptdemo B",
+    eyebrow: "Pattern 2",
     title: "Mini-Checkout: Klarheit vs. versteckte Kosten",
     description: "Gadgetry verkauft die PulseOne Smartwatch – transparent oder mit Überraschungsgebühr?",
     product: {
@@ -454,7 +454,7 @@ const slides = [
   ,
   {
     id: "urgency",
-    eyebrow: "Pattern 1",
+    eyebrow: "Pattern 3",
     title: "Dringlichkeit & Knappheit",
     description: "VoltRush-Sneaker werden künstlich verknappt, um FOMO zu erzeugen.",
     product: {
@@ -516,7 +516,7 @@ const slides = [
   },
   {
     id: "social",
-    eyebrow: "Pattern 2",
+    eyebrow: "Pattern 4",
     title: "Social Proof Spam",
     description: "Die PulseOne-Smartwatch wird mit Fake-Aktivität gepusht.",
     product: {
@@ -584,7 +584,7 @@ const slides = [
   },
   {
     id: "default",
-    eyebrow: "Pattern 3",
+    eyebrow: "Pattern 5",
     title: "Default / Preselection",
     description: "EcoClean-Abo Box bietet versteckte Premium-Häkchen.",
     product: {
@@ -696,7 +696,7 @@ const slides = [
   },
   {
     id: "obstruction",
-    eyebrow: "Pattern 4",
+    eyebrow: "Pattern 6",
     title: "Obstruction",
     description: "StreamFlix erschwert den Kündigungspfad mit Extra-Schritten.",
     product: {
@@ -755,7 +755,7 @@ const slides = [
   },
   {
     id: "sneaking",
-    eyebrow: "Pattern 5",
+    eyebrow: "Pattern 7",
     title: "Sneaking Costs",
     description: "NordicTrail Rucksack bekommt im letzten Schritt Zusatzgebühren.",
     product: {
@@ -822,7 +822,7 @@ const slides = [
   },
   {
     id: "confirmshaming",
-    eyebrow: "Pattern 6",
+    eyebrow: "Pattern 8",
     title: "Confirmshaming",
     description: "GlowSkin-Serum will Newsletter-Anmeldungen über Schuldgefühle erzwingen.",
     product: {
@@ -888,7 +888,7 @@ const slides = [
   },
   {
     id: "roach",
-    eyebrow: "Pattern 7",
+    eyebrow: "Pattern 9",
     title: "Roach Motel",
     description: "FitPlus-Mitgliedschaft lässt sich leicht starten, aber schwer kündigen.",
     product: {
@@ -955,7 +955,7 @@ const slides = [
   },
   {
     id: "misdirection",
-    eyebrow: "Pattern 8",
+    eyebrow: "Pattern 10",
     title: "Misdirection",
     description: "Lumen Smart Home Starter drängt auf teures Upgrade.",
     product: {
@@ -1088,10 +1088,10 @@ const IntroOverlay = () => {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur">
       <div className="relative flex w-11/12 max-w-5xl flex-col gap-8 rounded-3xl border border-lab-border bg-white/5 p-8 text-white shadow-2xl lg:flex-row">
         <div className="flex-1 space-y-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.45em] text-slate-200">Digital Forensic Lab</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.45em] text-slate-200">Dark Pattern Lab</p>
           <h1 className="text-4xl font-semibold leading-tight">Dark Patterns</h1>
           <p className="text-sm text-slate-200">
-            Interaktive Showcase mit Cookie-Bannern, Checkouts & Pattern-Galerie – jetzt im klinischen X-Ray Theme.
+            Interaktive Showcase mit Cookie-Bannern, Checkouts und Pattern-Demos.
           </p>
           <button
             type="button"
@@ -1112,10 +1112,9 @@ const IntroOverlay = () => {
 const TopNav = () => html`
   <nav className="sticky top-0 z-30 border-b border-lab-border/60 bg-white/80 backdrop-blur">
     <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-10">
-      <a href="#top" className="text-sm font-semibold uppercase tracking-[0.4em] text-slate-700">Digital Forensic Lab</a>
+      <a href="#top" className="text-sm font-semibold uppercase tracking-[0.4em] text-slate-700">Dark Pattern Lab</a>
       <div className="flex items-center gap-4 text-sm font-semibold text-slate-600">
         <a href="#demoDeck" className="transition hover:text-lab-blue">Demos</a>
-        <a href="#patternMatrix" className="transition hover:text-lab-blue">Index</a>
         <a href="#sources" className="transition hover:text-lab-blue">Quellen</a>
       </div>
     </div>
@@ -1222,7 +1221,6 @@ const SlideDeck = () => {
 
   return html`
     <section id="demoDeck" className="space-y-8">
-      <${SlideNavigator} slides=${slides} activeIndex=${activeIndex} onSelect=${goToIndex} />
       ${slides.map((slide, index) => {
         const isActive = index === activeIndex;
         const variant = variants[slide.id];
@@ -1280,6 +1278,7 @@ const SlideDeck = () => {
           Weiter
         </button>
       </div>
+      <${SlideNavigator} slides=${slides} activeIndex=${activeIndex} onSelect=${goToIndex} />
     </section>
   `;
 };
@@ -1387,17 +1386,12 @@ const GridBackdrop = () => {
   `;
 };
 
-const Hero = ({ onOpenGlossary, onFocusDeck, onFocusIndex }) => html`
+const Hero = ({ onFocusDeck }) => html`
   <section className="mx-auto mb-16 max-w-5xl space-y-6">
-    <p className="font-mono text-[11px] uppercase tracking-[0.45em] text-slate-500">Digital Forensic Lab</p>
+    <p className="font-mono text-[11px] uppercase tracking-[0.45em] text-slate-500">Dark Pattern Lab</p>
     <div className="space-y-4">
-      <h1 className="text-4xl font-semibold leading-tight text-slate-900 md:text-5xl">
-        Klinische Analyse von 10 Dark-Pattern-Cases.
-      </h1>
-      <p className="text-lg text-slate-600">
-        Die neue Navigator-Leiste macht jedes Pattern direkt klickbar – vom Cookie-Consent über Checkout bis zur
-        Roach-Motel-Mitgliedschaft. Jede Demo reagiert live auf Button-Inputs, ganz ohne LocalStorage oder Build-Tooling.
-      </p>
+      <h1 className="text-4xl font-semibold leading-tight text-slate-900 md:text-5xl">10 Dark-Pattern-Cases.</h1>
+      <p className="text-lg text-slate-600">Interaktive Demo.</p>
     </div>
     <div className="flex flex-wrap gap-3">
       <button
@@ -1406,20 +1400,6 @@ const Hero = ({ onOpenGlossary, onFocusDeck, onFocusIndex }) => html`
         className="rounded border border-lab-border bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-card"
       >
         Deck starten
-      </button>
-      <button
-        type="button"
-        onClick=${onFocusIndex}
-        className="rounded border border-transparent bg-lab-blue/10 px-6 py-3 text-sm font-semibold text-lab-blue transition hover:bg-lab-blue/20"
-      >
-        Pattern Index
-      </button>
-      <button
-        type="button"
-        onClick=${onOpenGlossary}
-        className="rounded border border-transparent bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
-      >
-        Pattern Glossary
       </button>
     </div>
   </section>
@@ -1440,7 +1420,7 @@ const PatternModal = ({ isOpen, onClose }) => html`
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-500">Pattern Glossary</p>
-                <h3 className="text-xl font-semibold text-slate-900">Digital Manipulation Index</h3>
+                <h3 className="text-xl font-semibold text-slate-900">Pattern Glossary</h3>
               </div>
               <button
                 type="button"
@@ -1573,7 +1553,7 @@ const PatternMatrix = () => {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded border border-lab-border bg-white/80 p-6">
         <div className="space-y-2">
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-500">Digital Manipulation Index</p>
-          <h2 className="text-3xl font-semibold text-slate-900">10 Feldbefunde · Echtzeit protokolliert</h2>
+          <h2 className="text-3xl font-semibold text-slate-900">Echtzeit protokolliert</h2>
           <p className="text-sm text-slate-600">Wähle ein Pattern, um Signale, Vectoren und empfohlene Gegenmaßnahmen einzusehen.</p>
         </div>
         <div className="text-right font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">
@@ -1600,8 +1580,6 @@ const PatternMatrix = () => {
 
 
 const App = () => {
-  const [isGlossaryOpen, setGlossaryOpen] = useState(false);
-
   const focusElement = (id) => {
     const target = document.getElementById(id);
     if (target) {
@@ -1616,16 +1594,12 @@ const App = () => {
       <${TopNav} />
       <main id="top" className="relative mx-auto flex max-w-6xl flex-col gap-10 px-6 py-16 lg:px-10">
         <${Hero}
-          onOpenGlossary=${() => setGlossaryOpen(true)}
           onFocusDeck=${() => focusElement("demoDeck")}
-          onFocusIndex=${() => focusElement("patternMatrix")}
         />
         <${SlideDeck} />
         <${SourcesSection} />
-        <${PatternMatrix} />
       </main>
       <${SiteFooter} />
-      <${PatternModal} isOpen=${isGlossaryOpen} onClose=${() => setGlossaryOpen(false)} />
     </${React.Fragment}>
   `;
 };
