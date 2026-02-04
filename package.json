@@ -4,6 +4,9 @@
   "description": "Eine statische, frontend-only Demo zum Thema **Dark Patterns in EU-Onlineshops**. Die Seite zeigt zwei Hauptdemos (Cookie-Banner und Mini-Checkout) sowie eine Galerie mit acht weiteren Dark-Pattern-Karten.",
   "main": "script.js",
   "scripts": {
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -i ./src/styles/lab.css -o ./styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/styles/lab.css -o ./styles.css --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -17,5 +20,8 @@
   "dependencies": {
     "jsdom": "^27.0.1",
     "linkedom": "^0.18.12"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }
