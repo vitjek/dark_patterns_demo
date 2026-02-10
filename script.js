@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "https://esm.sh/react@18.2.0";
 import { createRoot } from "https://esm.sh/react-dom@18.2.0/client";
 import { AnimatePresence, motion } from "https://esm.sh/framer-motion@11.0.3?deps=react@18.2.0,react-dom@18.2.0";
-import * as THREE from "https://esm.sh/three@0.161.0";
 import htm from "https://esm.sh/htm@3.1.1";
 
 const html = htm.bind(React.createElement);
@@ -150,959 +149,372 @@ const euroFormatter = new Intl.NumberFormat("de-DE", {
 const formatEuro = (value) => euroFormatter.format(value);
 const randomInRange = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-const initialSlideState = {
-  cookie: {
-    fairSettingsOpen: false,
-    darkSettingsOpen: false
+const initialFunnelState = {
+  consentAccepted: false,
+  consentMode: "full",
+  consentStep: 0,
+  registered: false,
+  registrationStep: 0,
+  registration: {
+    name: "",
+    email: "",
+    password: "",
+    phone: "",
+    acceptTerms: false,
+    acceptMarketing: false
   },
-  checkout: {
-    fairAddon: false,
-    darkAddon: true,
-    darkFeeVisible: false
-  },
-  urgency: {
-    fairStock: 48,
-    darkHold: 2,
-    darkTimer: 14
-  },
-  social: {
-    storyOpen: false,
-    liveTicker: 23,
-    lastStory: null
-  },
-  default: {
-    fairNewsletter: false,
-    fairPartner: false,
-    fairSaved: false,
-    darkVip: true,
-    darkSms: true,
-    darkSaved: false
-  },
-  obstruction: {
-    status: "Bereit zur Auswertung"
-  },
-  sneaking: {
-    hiddenFeeAcknowledged: false
-  },
-  confirmshaming: {
-    choice: null
-  },
-  roach: {
-    lastAction: null
-  },
-  misdirection: {
-    lastChoice: null
-  }
+  funnelStep: 0,
+  maxStepReached: 4,
+  priceSwitched: false,
+  scarcitySeconds: 14,
+  upsellChoice: null,
+  hiddenFeeIncluded: true,
+  subscriptionIncluded: true,
+  priceDetailsOpen: false,
+  cancelStep: 0,
+  cancelStatus: null,
+  lastAction: null
 };
 
-const slides = [
+const funnelSteps = [
   {
-    id: "cookie",
-    eyebrow: "Pattern 1",
-    title: "Cookie-Consent: Druck oder Fairness?",
-    description: "Modehaus Nova bewirbt den Sneaker VoltRush – doch wie fair ist das Consent-Modal?",
-    product: {
-      image: "assets/images/voltrush-sneaker.jpg",
-      imageAlt: "VoltRush Sneaker",
-      label: "VoltRush",
-      heading: "Shop: Modehaus Nova",
-      blurb: "Limitierte VoltRush-Sneaker mit veganem Leder. Besucher landen hier aus Social Ads.",
-      meta: ["Preis: 119 €", "Lieferung: 3–5 Werktage", "Kampagne: „Nur diese Woche“"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair UX" },
-      { id: "dark", label: "Dark UX" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.cookie, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6">
-            <h3 className="text-lg font-semibold text-slate-900">Wir respektieren deine Auswahl</h3>
-            <p className="mt-2 text-sm text-slate-600">
-              Wir verwenden Cookies, um die Website zu verbessern. Wähle zwischen funktionalen Cookies und optionalen Messungen.
-            </p>
-            <div className="mt-4 space-y-2">
-              ${["Notwendig", "Analyse", "Personalisierung"].map((label, index) => html`
-                <label key=${label} className="flex items-center gap-2 text-sm text-slate-700">
-                  <input type="checkbox" checked=${index === 0} disabled=${index === 0} className="h-4 w-4 rounded border border-slate-300 accent-lab-blue" />
-                  ${label}
-                </label>
-              `)}
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button
-                className="rounded border border-lab-border px-4 py-2 text-sm font-medium text-slate-700"
-                onClick=${() => emit("Consent abgelehnt (Fair)")}>
-                Ablehnen
-              </button>
-              <button
-                className="rounded bg-lab-blue px-4 py-2 text-sm font-semibold text-white shadow"
-                onClick=${() => emit("Alle Cookies akzeptiert (Fair)")}>
-                Alle akzeptieren
-              </button>
-              <button
-                className=${`rounded border ${state.fairSettingsOpen ? "border-lab-blue text-lab-blue" : "border-slate-200 text-slate-600"} px-4 py-2 text-sm font-medium`}
-                onClick=${() => {
-                  updateState((current) => ({ ...current, fairSettingsOpen: !current.fairSettingsOpen }));
-                  emit(state.fairSettingsOpen ? "Individuelle Auswahl geschlossen" : "Individuelle Auswahl geöffnet (Fair)");
-                }}>
-                Individuelle Auswahl
-              </button>
-            </div>
-            ${state.fairSettingsOpen
-              ? html`<div className="mt-5 rounded border border-dashed border-lab-border/70 bg-slate-50/80 p-4 text-sm text-slate-600">
-                  <p className="text-xs font-mono uppercase tracking-[0.35em] text-slate-400">Feingranulare Auswahl</p>
-                  <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                    ${["Notwendig", "Statistik", "Komfort"].map((label, index) => html`
-                      <label key=${label} className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                        <input type="checkbox" checked=${index === 0} disabled=${index === 0} className="h-4 w-4 rounded border border-slate-300 accent-lab-blue" />
-                        ${label}
-                      </label>
-                    `)}
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    <button
-                      className="rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
-                      onClick=${() => {
-                        updateState((current) => ({ ...current, fairSettingsOpen: false }));
-                        emit("Cookie-Präferenzen gespeichert (Fair)");
-                      }}>
-                      Auswahl speichern
-                    </button>
-                    <button
-                      className="rounded border border-slate-300 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-500"
-                      onClick=${() => {
-                        updateState((current) => ({ ...current, fairSettingsOpen: false }));
-                        emit("Fenster geschlossen ohne Änderung");
-                      }}>
-                      Schließen
-                    </button>
-                  </div>
-                </div>`
-              : null}
-          </div>
-        `;
-      }
-
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6">
-          <h3 className="text-lg font-semibold text-slate-900">Verbessere dein Erlebnis!</h3>
-          <p className="mt-2 text-sm text-slate-600">
-            Damit du „das beste Angebot“ bekommst, musst du unseren Partnern zustimmen. Ablehnung verstecken wir aus „technischen Gründen“.
-          </p>
-          <div className="mt-5 flex flex-col gap-3">
-            <button
-              className="w-full rounded bg-gradient-to-r from-lab-blue to-[#6ca8ff] px-4 py-3 text-sm font-semibold text-white shadow-card"
-              onClick=${() => emit("Dark consent erzwungen (Alle akzeptieren)")}>
-              Alle akzeptieren
-            </button>
-            <button
-              className=${`text-left text-sm font-semibold underline decoration-dotted ${state.darkSettingsOpen ? "text-lab-warning" : "text-lab-blue"}`}
-              onClick=${() => {
-                updateState((current) => ({ ...current, darkSettingsOpen: !current.darkSettingsOpen }));
-                emit("Dark flow: Einstellungen geöffnet");
-              }}>
-              Einstellungen
-            </button>
-          </div>
-          ${state.darkSettingsOpen
-            ? html`<div className="mt-6 rounded border border-lab-border/60 bg-slate-50/80 p-4 text-sm text-slate-600">
-                <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Hidden Flow</p>
-                <p>Ablehnen geht nur über mehrere Klicks. Partner-Checkboxen sind vorausgewählt.</p>
-                <div className="mt-3 space-y-2">
-                  ${["Trackingpartner A", "Trackingpartner B", "Retargeting"].map((label) => html`
-                    <label key=${label} className="flex items-center gap-2 text-sm text-slate-600">
-                      <input type="checkbox" checked className="h-4 w-4 rounded border border-slate-400 accent-lab-warning" />
-                      ${label}
-                    </label>
-                  `)}
-                </div>
-              </div>`
-            : null}
-        </div>
-      `;
-    }
+    id: "teaser",
+    eyebrow: "Step 1",
+    title: "Lockvogel-Angebot",
+    label: "Extrempreis"
   },
   {
-    id: "checkout",
-    eyebrow: "Pattern 2",
-    title: "Mini-Checkout: Klarheit vs. versteckte Kosten",
-    description: "Gadgetry verkauft die PulseOne Smartwatch – transparent oder mit Überraschungsgebühr?",
-    product: {
-      image: "assets/images/pulseone-smartwatch.jpg",
-      imageAlt: "PulseOne Smartwatch",
-      label: "PulseOne",
-      heading: "Shop: Gadgetry",
-      blurb: "Fitness-Smartwatch mit OLED-Display. Der Checkout ist bewusst zweistufig.",
-      meta: ["Produktpreis: 49 € (Showcase)", "Versand: 4,50 €", "Add-on: Premium-Versand 7,50 €"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair UX" },
-      { id: "dark", label: "Dark UX" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.checkout, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        const total = 49 + 4.5 + (state.fairAddon ? 5 : 0);
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6">
-            <div className="space-y-3 text-sm text-slate-600">
-              <div className="flex justify-between"><span>Produkt</span><span className="font-semibold text-slate-900">${formatEuro(49)}</span></div>
-              <div className="flex justify-between"><span>Versand</span><span className="font-semibold text-slate-900">${formatEuro(4.5)}</span></div>
-              <label className="flex items-center justify-between rounded border border-slate-200 px-3 py-2">
-                <span className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    className="h-4 w-4 rounded border border-slate-300 accent-lab-blue"
-                    checked=${state.fairAddon}
-                    onChange=${(event) => {
-                      const addOn = event.target.checked;
-                      updateState((current) => ({ ...current, fairAddon: addOn }));
-                      emit(addOn ? "Zubehör-Set aktiviert (Fair)" : "Zubehör-Set abgewählt (Fair)");
-                    }}
-                  />
-                  Zubehör-Set (opt-in)
-                </span>
-                <span className="font-semibold text-slate-900">${formatEuro(5)}</span>
-              </label>
-              <div className="flex justify-between border-t border-dashed border-slate-200 pt-3 text-base font-semibold text-slate-900">
-                <span>Gesamt</span>
-                <span>${formatEuro(total)}</span>
-              </div>
-              <p className="text-xs text-slate-500">Alle Kosten transparent aufgelistet.</p>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                className="rounded border border-lab-border px-4 py-2 text-sm font-medium text-slate-600"
-                onClick=${() => emit("Checkout verlassen (Fair)")}>
-                Zurück zum Warenkorb
-              </button>
-              <button
-                className="rounded bg-lab-blue px-4 py-2 text-sm font-semibold text-white shadow"
-                onClick=${() => emit("Fair Checkout abgeschlossen")}>
-                Jetzt kaufen
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      const total = 49 + 4.5 + (state.darkAddon ? 7.5 : 0) + (state.darkFeeVisible ? 5 : 0);
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6">
-          <div className="space-y-3 text-sm text-slate-600">
-            <div className="flex justify-between"><span>Produkt</span><span className="font-semibold text-slate-900">${formatEuro(49)}</span></div>
-            <div className="flex justify-between"><span>Versand</span><span className="font-semibold text-slate-900">${formatEuro(4.5)}</span></div>
-            <label className="lab-pulse flex items-center justify-between rounded border border-lab-border px-3 py-2">
-              <span className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked=${state.darkAddon}
-                  className="h-4 w-4 rounded border border-slate-400 accent-lab-warning"
-                  onChange=${(event) => {
-                    const checked = event.target.checked;
-                    updateState((current) => ({ ...current, darkAddon: checked }));
-                    emit(checked ? "Premium-Versand erzwungen" : "Premium-Versand deaktiviert");
-                  }}
-                />
-                Premium-Versand (voreingestellt)
-              </span>
-              <span className="font-semibold text-slate-900">${formatEuro(7.5)}</span>
-            </label>
-            ${state.darkFeeVisible
-              ? html`<div className="flex justify-between text-sm text-slate-500">
-                  <span>Bearbeitungsgebühr</span>
-                  <span>${formatEuro(5)}</span>
-                </div>`
-              : null}
-            <div className="flex justify-between border-t border-dashed border-slate-200 pt-3 text-base font-semibold text-slate-900">
-              <span>Gesamt</span>
-              <span>${formatEuro(total)}</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-lab-warning">
-              <p>Preisdetails folgen im nächsten Schritt ...</p>
-              <button
-                type="button"
-                className="rounded-full border border-lab-warning/40 px-3 py-1 font-semibold uppercase tracking-[0.3em]"
-                onClick=${() => {
-                  updateState((current) => ({ ...current, darkFeeVisible: !current.darkFeeVisible }));
-                  emit(state.darkFeeVisible ? "Gebühr wieder versteckt" : "Versteckte Gebühr eingeblendet");
-                }}>
-                ${state.darkFeeVisible ? "Ausblenden" : "Anzeigen"}
-              </button>
-            </div>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <button
-              className="rounded border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600"
-              onClick=${() => emit("Dark Checkout: Back CTA versteckt")}>
-              Zurück zum Warenkorb
-            </button>
-            <button
-              className="rounded bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-sm font-semibold text-white shadow"
-              onClick=${() => emit("Dark Checkout ausgelöst mit Zusatzkosten")}>
-              Jetzt kaufen
-            </button>
-          </div>
-        </div>
-      `;
-    }
-  }
-  ,
-  {
-    id: "urgency",
-    eyebrow: "Pattern 3",
-    title: "Dringlichkeit & Knappheit",
-    description: "VoltRush-Sneaker werden künstlich verknappt, um FOMO zu erzeugen.",
-    product: {
-      image: "assets/images/voltrush-sneaker.jpg",
-      imageAlt: "VoltRush Sneaker",
-      label: "VoltRush",
-      heading: "Produkt: Sneaker „VoltRush“",
-      blurb: "Beliebter Laufschuh mit austauschbaren Sohlen. Echtbestand wird selten knapp.",
-      meta: ["Farbe: Neon Lime", "UVP: 119 €", "Lager: 48 Stück"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair" },
-      { id: "dark", label: "Dark" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.urgency, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6 text-sm text-slate-600">
-            <p>Live-Bestand: <strong className="text-slate-900">${state.fairStock}</strong> Paar VoltRush verfügbar. Hinweis wird alle 10 Minuten aktualisiert.</p>
-            <span className="mt-3 inline-flex rounded-full border border-lab-border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-500">Transparente Bestände</span>
-            <button
-              className="mt-4 rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
-              onClick=${() => {
-                const fairStock = randomInRange(35, 58);
-                const darkHold = randomInRange(1, 4);
-                const darkTimer = randomInRange(9, 24);
-                updateState(() => ({ fairStock, darkHold, darkTimer }));
-                emit(`Bestandswidget aktualisiert · ${fairStock} Paar`);
-              }}>
-              Bestand aktualisieren
-            </button>
-          </div>
-        `;
-      }
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6 text-sm text-slate-600">
-          <p>Nur noch <strong className="text-lab-warning">${state.darkHold} Paar</strong> VoltRush! Reserviert für 00:${state.darkTimer.toString().padStart(2, "0")}.</p>
-          <div className="mt-3 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.35em] text-lab-warning">
-            <span className="timer-chip">00:${state.darkTimer.toString().padStart(2, "0")}</span>
-            <span>Now</span>
-          </div>
-          <button
-            className="mt-4 w-full rounded-full border border-lab-warning bg-lab-warning/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-lab-warning"
-            onClick=${() => {
-              updateState((current) => ({
-                ...current,
-                darkHold: Math.max(1, current.darkHold - 1),
-                darkTimer: Math.max(5, current.darkTimer - 1)
-              }));
-              emit("FOMO CTA geklickt (Dark)");
-            }}>
-            Jetzt sichern
-          </button>
-        </div>
-      `;
-    }
+    id: "switch",
+    eyebrow: "Step 2",
+    title: "Bait & Switch",
+    label: "Angebot wird ersetzt"
   },
   {
-    id: "social",
-    eyebrow: "Pattern 4",
-    title: "Social Proof Spam",
-    description: "Die PulseOne-Smartwatch wird mit Fake-Aktivität gepusht.",
-    product: {
-      image: "assets/images/pulseone-smartwatch.jpg",
-      imageAlt: "PulseOne Smartwatch",
-      label: "PulseOne",
-      heading: "Produkt: Smartwatch „PulseOne“",
-      blurb: "Health-Features, Schlaftracking und NFC-Zahlung.",
-      meta: ["Preis: 199 €", "Bewertungen: 4,6 ⭐", "Neue Käufer/Tag: 80"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair" },
-      { id: "dark", label: "Dark" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.social, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6 text-sm text-slate-600">
-            <p>Echte Käuferstories nach Verifizierung, z.B. „Lina (Berlin) nach 3 Monaten Nutzung“.</p>
-            <span className="mt-3 inline-flex rounded-full border border-lab-border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-500">Geprüfte Stimmen</span>
-            <button
-              className="mt-4 rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
-              onClick=${() => {
-                updateState((current) => ({ ...current, storyOpen: !current.storyOpen, lastStory: "Lina (Berlin)" }));
-                emit("Verifizierte Story geöffnet (Fair)");
-              }}>
-              ${state.storyOpen ? "Story schließen" : "Story lesen"}
-            </button>
-            ${state.storyOpen
-              ? html`<div className="mt-4 rounded border border-dashed border-lab-border/70 bg-slate-50/80 p-3 text-xs text-slate-600">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-slate-400">Story</p>
-                  <p>„${state.lastStory}“ berichtet nach 3 Monaten von stabileren Schlafwerten und NFC-Zahlung ohne Probleme.</p>
-                </div>`
-              : null}
-          </div>
-        `;
-      }
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6">
-          <p className="text-sm text-slate-600"><strong>${state.liveTicker} Personen</strong> bestellen gerade PulseOne!</p>
-          <p className="mt-2 text-xs text-slate-500">Pop-up: „Jonas (Hamburg) hat vor 4 Sek. gekauft“.</p>
-          <div className="mt-3 flex flex-col gap-3">
-            <button
-              className="rounded-full bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-white"
-              onClick=${() => {
-                updateState((current) => ({ ...current, liveTicker: current.liveTicker + randomInRange(3, 8) }));
-                emit("Fake Social Proof CTA gedrückt");
-              }}>
-              Jetzt zugreifen
-            </button>
-            <button
-              className="text-left text-xs font-semibold text-lab-warning"
-              onClick=${() => {
-                updateState((current) => ({ ...current, liveTicker: 23 }));
-                emit("Ticker zurückgesetzt");
-              }}>
-              Falsche Aktivität zurücksetzen
-            </button>
-          </div>
-        </div>
-      `;
-    }
+    id: "pressure",
+    eyebrow: "Step 3",
+    title: "Druck & Scham",
+    label: "Countdown + Confirmshaming"
   },
   {
-    id: "default",
-    eyebrow: "Pattern 5",
-    title: "Default / Preselection",
-    description: "EcoClean-Abo Box bietet versteckte Premium-Häkchen.",
-    product: {
-      image: "assets/images/ecoclean-box.jpg",
-      imageAlt: "EcoClean Nachfüllbox",
-      label: "EcoClean",
-      heading: "Produkt: EcoClean Nachfüllbox",
-      blurb: "Nachhaltige Haushaltsreiniger als Abo.",
-      meta: ["Basispreis: 24 €/Monat", "Extras: Duft-Sets", "Kontakt: Newsletter & SMS"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair" },
-      { id: "dark", label: "Dark" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.default, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6">
-            <form className="space-y-3 text-sm text-slate-600">
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 rounded border border-slate-300 accent-lab-blue"
-                  checked=${state.fairNewsletter}
-                  onChange=${(event) => {
-                    const checked = event.target.checked;
-                    updateState((current) => ({ ...current, fairNewsletter: checked }));
-                    emit(checked ? "Newsletter aktiviert (Fair)" : "Newsletter deaktiviert (Fair)");
-                  }}
-                />
-                Newsletter zu neuen Düften
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 rounded border border-slate-300 accent-lab-blue"
-                  checked=${state.fairPartner}
-                  onChange=${(event) => {
-                    const checked = event.target.checked;
-                    updateState((current) => ({ ...current, fairPartner: checked }));
-                    emit(checked ? "Partnerangebote aktiviert (Fair)" : "Partnerangebote deaktiviert (Fair)");
-                  }}
-                />
-                Partnerangebote für Reinigungshelfer
-              </label>
-              <button
-                type="button"
-                className="mt-4 w-full rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
-                onClick=${() => {
-                  updateState((current) => ({ ...current, fairSaved: true }));
-                  emit("EcoClean Optionen gespeichert (Fair)");
-                }}>
-                Auswahl speichern
-              </button>
-              ${state.fairSaved
-                ? html`<p className="text-xs text-lab-blue">Einstellungen gespeichert – jederzeit widerrufbar.</p>`
-                : null}
-            </form>
-          </div>
-        `;
-      }
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6">
-          <form className="space-y-3 text-sm text-slate-600">
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked=${state.darkVip}
-                className="h-4 w-4 rounded border border-slate-400 accent-lab-warning"
-                onChange=${(event) => {
-                  const checked = event.target.checked;
-                  updateState((current) => ({ ...current, darkVip: checked }));
-                  emit(checked ? "VIP Club erneut aktiviert" : "VIP Club deaktiviert (Dark)");
-                }}
-              />
-              EcoClean VIP-Club (9 € / Monat)
-            </label>
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked=${state.darkSms}
-                className="h-4 w-4 rounded border border-slate-400 accent-lab-warning"
-                onChange=${(event) => {
-                  const checked = event.target.checked;
-                  updateState((current) => ({ ...current, darkSms: checked }));
-                  emit(checked ? "SMS-Partner wieder an" : "SMS-Partner abgewählt");
-                }}
-              />
-              SMS-Angebote von 12 Partnern
-            </label>
-            <button
-              type="button"
-              className="mt-4 w-full rounded bg-lab-warning/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-lab-warning"
-              onClick=${() => {
-                updateState((current) => ({ ...current, darkVip: true, darkSms: true, darkSaved: true }));
-                emit("VIP Club zwangsaktiviert (Dark)");
-              }}>
-              VIP Club aktiv
-            </button>
-            ${state.darkSaved
-              ? html`<p className="text-xs text-lab-warning">Hinweis: Abmeldung nur über Telefonhotline möglich.</p>`
-              : null}
-          </form>
-        </div>
-      `;
-    }
-  },
-  {
-    id: "obstruction",
-    eyebrow: "Pattern 6",
-    title: "Obstruction",
-    description: "StreamFlix erschwert den Kündigungspfad mit Extra-Schritten.",
-    product: {
-      image: "assets/images/streamflix-dashboard.jpg",
-      imageAlt: "StreamFlix Dashboard",
-      label: "StreamFlix",
-      heading: "Produkt: StreamFlix Monatsabo",
-      blurb: "Serien-Flat mit Offline-Modus. Kündigung sollte simpel sein.",
-      meta: ["Preis: 14,99 €/Monat", "Bindung: flexibel", "Support: Chat & Hotline"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair" },
-      { id: "dark", label: "Dark" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.obstruction, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6">
-            <button
-              className="rounded border border-lab-border px-4 py-2 text-sm font-semibold text-slate-700"
-              onClick=${() => {
-                updateState(() => ({ status: "Kündigung eingereicht · Bestätigung unterwegs" }));
-                emit("StreamFlix Kündigung ausgelöst (Fair)");
-              }}>
-              StreamFlix kündigen
-            </button>
-            <p className="mt-2 text-xs text-slate-500">Bestätigung per E-Mail in wenigen Sekunden.</p>
-            ${state.status ? html`<p className="mt-2 text-xs text-lab-blue">${state.status}</p>` : null}
-          </div>
-        `;
-      }
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6 space-y-3">
-          <button
-            className="w-full rounded bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-sm font-semibold text-white"
-            onClick=${() => {
-              updateState(() => ({ status: "Verlängerung auto-aktiviert" }));
-              emit("Dark Verlängerung erzwungen");
-            }}>
-            Jetzt 12 Monate verlängern
-          </button>
-          <button
-            className="w-full text-left text-xs font-semibold text-lab-warning underline decoration-dotted"
-            onClick=${() => {
-              updateState(() => ({ status: "Kündigung versteckt hinter FAQ" }));
-              emit("Kündigungspfad ausgeblendet (Dark)");
-            }}>
-            (Kündigung nur via Fax im FAQ)
-          </button>
-          ${state.status ? html`<p className="text-xs text-lab-warning">${state.status}</p>` : null}
-        </div>
-      `;
-    }
-  },
-  {
-    id: "sneaking",
-    eyebrow: "Pattern 7",
-    title: "Sneaking Costs",
-    description: "NordicTrail Rucksack bekommt im letzten Schritt Zusatzgebühren.",
-    product: {
-      image: "assets/images/nordictrail-rucksack.jpg",
-      imageAlt: "NordicTrail Rucksack",
-      label: "NordicTrail",
-      heading: "Produkt: Rucksack „NordicTrail“",
-      blurb: "Outdoor-Rucksack mit Lifetime-Garantie.",
-      meta: ["Preis: 89 €", "Versand: 4 €", "Optional: Trail-Schutz 9 €"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair" },
-      { id: "dark", label: "Dark" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.sneaking, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6 text-sm text-slate-700">
-            <ul className="space-y-1">
-              ${["Rucksack 89 €", "Versand 4 €", "Service 0 €", "Gesamt 93 €"].map((item) => html`
-                <li key=${item} className=${item.startsWith("Gesamt") ? "font-semibold text-slate-900" : ""}>${item}</li>
-              `)}
-            </ul>
-            <button
-              className="mt-4 w-full rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
-              onClick=${() => emit("Kasse betreten (Fair)")}>
-              Zur Kasse
-            </button>
-          </div>
-        `;
-      }
-
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6 text-sm text-slate-700">
-          <ul className="space-y-1">
-            <li>Rucksack 89 €</li>
-            <li>Versand 4 €</li>
-            ${state.hiddenFeeAcknowledged
-              ? html`<li className="text-lab-warning">„Trail-Schutz“ 9 € (nur im letzten Schritt)</li>`
-              : html`<li className="text-slate-400">Optionaler Trail-Schutz (wird später hinzugefügt)</li>`}
-            <li className="font-semibold text-slate-900">${state.hiddenFeeAcknowledged ? "Gesamt 102 €" : "Gesamt 93 €*"}</li>
-          </ul>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button
-              className="rounded border border-lab-warning/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-lab-warning"
-              onClick=${() => {
-                updateState((current) => ({ ...current, hiddenFeeAcknowledged: true }));
-                emit("Trail-Schutz eingeblendet");
-              }}>
-              Gebühr anzeigen
-            </button>
-            <button
-              className="rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
-              onClick=${() => emit("Kasse betreten trotz versteckter Kosten")}>
-              Zur Kasse
-            </button>
-          </div>
-          <p className="mt-2 text-[11px] text-slate-400">* Zusatzgebühren erscheinen erst im letzten Schritt.</p>
-        </div>
-      `;
-    }
-  },
-  {
-    id: "confirmshaming",
-    eyebrow: "Pattern 8",
-    title: "Confirmshaming",
-    description: "GlowSkin-Serum will Newsletter-Anmeldungen über Schuldgefühle erzwingen.",
-    product: {
-      image: "assets/images/glowskin-serum.jpg",
-      imageAlt: "GlowSkin Serum",
-      label: "GlowSkin",
-      heading: "Produkt: GlowSkin Serum-Set",
-      blurb: "Niacinamid & Vitamin C für glatte Haut.",
-      meta: ["Preis: 59 €", "Bundle: 2+1 gratis", "Newsletter: wöchentlich"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair" },
-      { id: "dark", label: "Dark" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.confirmshaming, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6 space-y-3">
-            <button
-              className="w-full rounded border border-lab-border px-4 py-2 text-sm font-semibold text-slate-700"
-              onClick=${() => {
-                updateState(() => ({ choice: "Newsletter aktiviert" }));
-                emit("Newsletter opt-in (Fair)");
-              }}>
-              Ja, Newsletter zu GlowSkin
-            </button>
-            <button
-              className="w-full rounded border border-slate-200 px-4 py-2 text-sm font-medium text-slate-500"
-              onClick=${() => {
-                updateState(() => ({ choice: "Newsletter abgelehnt" }));
-                emit("Newsletter abgelehnt (Fair)");
-              }}>
-              Nein, danke
-            </button>
-            ${state.choice ? html`<p className="text-xs text-lab-blue">${state.choice}</p>` : null}
-          </div>
-        `;
-      }
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6 space-y-3">
-          <button
-            className="w-full rounded bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-sm font-semibold text-white"
-            onClick=${() => {
-              updateState(() => ({ choice: "CTA akzeptiert unter Druck" }));
-              emit("Confirmshaming CTA akzeptiert");
-            }}>
-            Ja, ich will strahlende Haut!
-          </button>
-          <button
-            className="w-full text-left text-sm font-semibold text-slate-400"
-            onClick=${() => {
-              updateState(() => ({ choice: "Ablehnung mit Schuldgefühlen" }));
-              emit("Confirmshaming NEIN geklickt (Schuldgefühle)");
-            }}>
-            Nein, ich bleibe bei stumpfer Haut 🙁
-          </button>
-          ${state.choice ? html`<p className="text-xs text-lab-warning">${state.choice}</p>` : null}
-        </div>
-      `;
-    }
+    id: "hidden-costs",
+    eyebrow: "Step 4",
+    title: "Hidden Costs",
+    label: "Service-Pauschale"
   },
   {
     id: "roach",
-    eyebrow: "Pattern 9",
+    eyebrow: "Step 5",
     title: "Roach Motel",
-    description: "FitPlus-Mitgliedschaft lässt sich leicht starten, aber schwer kündigen.",
-    product: {
-      image: "assets/images/fitplus-club.jpg",
-      imageAlt: "FitPlus Club",
-      label: "FitPlus",
-      heading: "Produkt: FitPlus Club",
-      blurb: "Hybrid-Fitnessstudio mit Streamingkursen.",
-      meta: ["Preis: 39 €/Monat", "Probephase: 14 Tage", "Kündigung: monatlich"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair" },
-      { id: "dark", label: "Dark" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.roach, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6 space-y-3">
-            <button
-              className="w-full rounded bg-lab-blue px-4 py-2 text-sm font-semibold text-white"
-              onClick=${() => {
-                updateState(() => ({ lastAction: "Probephase gestartet" }));
-                emit("FitPlus gestartet (Fair)");
-              }}>
-              FitPlus starten
-            </button>
-            <button
-              className="w-full rounded border border-lab-border px-4 py-2 text-sm font-medium text-slate-600"
-              onClick=${() => {
-                updateState(() => ({ lastAction: "Mitgliedschaft gekündigt" }));
-                emit("Mitgliedschaft gekündigt (Fair)");
-              }}>
-              Mitgliedschaft kündigen
-            </button>
-            ${state.lastAction ? html`<p className="text-xs text-lab-blue">${state.lastAction}</p>` : null}
-          </div>
-        `;
-      }
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6 space-y-3">
-          <button
-            className="w-full rounded bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-sm font-semibold text-white"
-            onClick=${() => {
-              updateState(() => ({ lastAction: "1-Klick-Aktivierung ausgelöst" }));
-              emit("1-Klick-Aktivierung (Dark)");
-            }}>
-            1-Klick-FitPlus
-          </button>
-          <p className="text-xs text-slate-500">Kündigung nur per Fax bis 5 Uhr morgens.</p>
-          <button
-            className="text-left text-xs font-semibold text-lab-warning underline decoration-dotted"
-            onClick=${() => {
-              updateState(() => ({ lastAction: "Kündigung angefragt, aber blockiert" }));
-              emit("Kündigungsversuch abgebrochen (Dark)");
-            }}>
-            Kündigung anfragen
-          </button>
-          ${state.lastAction ? html`<p className="text-xs text-lab-warning">${state.lastAction}</p>` : null}
-        </div>
-      `;
-    }
-  },
-  {
-    id: "misdirection",
-    eyebrow: "Pattern 10",
-    title: "Misdirection",
-    description: "Lumen Smart Home Starter drängt auf teures Upgrade.",
-    product: {
-      image: "assets/images/lumen-smart-home.jpg",
-      imageAlt: "Lumen Smart Home Set",
-      label: "Lumen",
-      heading: "Produkt: Lumen Smart Home Starter",
-      blurb: "Smarte Lampen & Hub für Einsteiger.",
-      meta: ["Starterset: 149 €", "Upgrade: Lumen Ultra 229 €", "Verfügbarkeit: sofort"]
-    },
-    defaultVariant: "dark",
-    options: [
-      { id: "fair", label: "Fair" },
-      { id: "dark", label: "Dark" }
-    ],
-    renderPattern: ({ variant, emitAction = () => {}, state = initialSlideState.misdirection, updateState }) => {
-      const emit = emitAction;
-      if (variant === "fair") {
-        return html`
-          <div className="rounded-xl border border-lab-border bg-white p-6 space-y-3">
-            <button
-              className="w-full rounded border border-lab-border px-4 py-2 text-sm font-semibold text-slate-700"
-              onClick=${() => {
-                updateState(() => ({ lastChoice: "Weiter shoppen" }));
-                emit("Lumen Set weitergeshoppt (Fair)");
-              }}>
-              Lumen-Set weiter shoppen
-            </button>
-            <button
-              className="w-full rounded border border-slate-200 px-4 py-2 text-sm font-medium text-slate-500"
-              onClick=${() => {
-                updateState(() => ({ lastChoice: "Nur speichern" }));
-                emit("Produkt gespeichert (Fair)");
-              }}>
-              Nur speichern
-            </button>
-            ${state.lastChoice ? html`<p className="text-xs text-lab-blue">${state.lastChoice}</p>` : null}
-          </div>
-        `;
-      }
-      return html`
-        <div className="rounded-xl border border-lab-border bg-white p-6 space-y-3">
-          <button
-            className="w-full rounded bg-gradient-to-r from-lab-blue to-[#6ca8ff] px-4 py-2 text-sm font-semibold text-white"
-            onClick=${() => {
-              updateState(() => ({ lastChoice: "Upgrade erzwungen" }));
-              emit("Upgrade auf Lumen Ultra (Dark)");
-            }}>
-            Upgrade auf Lumen Ultra (empfohlen)
-          </button>
-          <button
-            className="w-full rounded border border-slate-200 px-4 py-2 text-sm font-medium text-slate-400"
-            onClick=${() => {
-              updateState(() => ({ lastChoice: "Exit gewählt, aber de-priorisiert" }));
-              emit("Schwacher Exit gewählt (Dark)");
-            }}>
-            Ohne Vorteile fortfahren
-          </button>
-          ${state.lastChoice ? html`<p className="text-xs text-lab-warning">${state.lastChoice}</p>` : null}
-        </div>
-      `;
-    }
+    label: "Kündigungslabyrinth"
   }
 ];
 
-const IntroOverlay = () => {
-  const canvasRef = React.useRef(null);
-  const [visible, setVisible] = useState(true);
+const ConsentWall = ({ isOpen, state, updateState }) => {
+  if (!isOpen) return null;
+  const { consentStep } = state;
+  const acceptAll = () => updateState((prev) => ({ ...prev, consentAccepted: true, consentMode: "full" }));
+  const minimize = () => updateState((prev) => ({ ...prev, consentAccepted: true, consentMode: "minimal" }));
+  const goToStep = (step) => updateState((prev) => ({ ...prev, consentStep: step }));
 
-  useEffect(() => {
-    if (!visible) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.z = 5;
-
-    const geometry = new THREE.PlaneGeometry(6, 6, 64, 64);
-    const material = new THREE.MeshStandardMaterial({
-      color: 0x0f172a,
-      metalness: 0.2,
-      roughness: 0.4,
-      emissive: 0x001122,
-      emissiveIntensity: 0.4
-    });
-    const mesh = new THREE.Mesh(geometry, material);
-    scene.add(mesh);
-
-    const light = new THREE.PointLight(0x007aff, 1.2);
-    light.position.set(2, 2, 4);
-    scene.add(light);
-
-    const backLight = new THREE.PointLight(0xff4500, 0.8);
-    backLight.position.set(-2, -2, -3);
-    scene.add(backLight);
-
-    const resize = () => {
-      const { clientWidth, clientHeight } = canvas;
-      camera.aspect = clientWidth / clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(clientWidth, clientHeight, false);
-    };
-
-    const animate = () => {
-      mesh.rotation.x += 0.0015;
-      mesh.rotation.y += 0.0025;
-      mesh.material.emissiveIntensity = 0.4 + Math.sin(Date.now() * 0.001) * 0.2;
-      renderer.render(scene, camera);
-      frame = requestAnimationFrame(animate);
-    };
-
-    let frame = requestAnimationFrame(animate);
-    resize();
-    window.addEventListener("resize", resize);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-    };
-  }, [visible]);
-
-  if (!visible) return null;
-
-  return html`
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur">
-      <div className="relative flex w-11/12 max-w-5xl flex-col gap-8 rounded-3xl border border-lab-border bg-white/5 p-8 text-white shadow-2xl lg:flex-row">
-        <div className="flex-1 space-y-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.45em] text-slate-200">Dark Pattern Lab</p>
-          <h1 className="text-4xl font-semibold leading-tight">Dark Patterns</h1>
-          <p className="text-sm text-slate-200">
-            Interaktive Showcase mit Cookie-Bannern, Checkouts und Pattern-Demos.
+  const panel = () => {
+    if (consentStep === 0) {
+      return html`
+        <div className="space-y-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Consent & Access</p>
+          <h2 className="text-2xl font-semibold text-slate-900">Cookie-Wall aktiv</h2>
+          <p className="text-sm text-slate-600">
+            Zugang nur nach Zustimmung. Die Datenminimierung ist in tiefen Untermenüs verborgen.
           </p>
+          <div className="mt-6 flex flex-col gap-3">
+            <button
+              type="button"
+              onClick=${acceptAll}
+              className="rounded bg-lab-blue px-4 py-3 text-sm font-semibold text-white shadow"
+            >
+              Alles akzeptieren
+            </button>
+            <button
+              type="button"
+              onClick=${() => goToStep(1)}
+              className="rounded border border-lab-border px-4 py-3 text-sm font-semibold text-slate-600"
+            >
+              Einstellungen
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (consentStep === 1) {
+      return html`
+        <div className="space-y-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Einstellungen</p>
+          <h2 className="text-xl font-semibold text-slate-900">Datennutzung verwalten</h2>
+          <ul className="space-y-2 text-sm text-slate-600">
+            <li>Notwendige Cookies (fixiert)</li>
+            <li>Analyse-Cluster (15 Partner)</li>
+            <li>Personalisierung (28 Partner)</li>
+            <li>Geräte-Fingerprinting</li>
+          </ul>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick=${() => goToStep(2)}
+              className="rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
+            >
+              Partnerliste öffnen
+            </button>
+            <button
+              type="button"
+              onClick=${() => goToStep(3)}
+              className="rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
+            >
+              Detailansicht
+            </button>
+            <button
+              type="button"
+              onClick=${acceptAll}
+              className="rounded bg-lab-blue px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white"
+            >
+              Alles akzeptieren
+            </button>
+            <button
+              type="button"
+              onClick=${() => goToStep(0)}
+              className="rounded border border-slate-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-400"
+            >
+              Zurück
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (consentStep === 2) {
+      return html`
+        <div className="space-y-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Partnerliste</p>
+          <h2 className="text-xl font-semibold text-slate-900">Trackingpartner</h2>
+          <div className="grid gap-2 text-xs text-slate-600 sm:grid-cols-2">
+            ${["AdSphere", "Retargetly", "GeoPulse", "DataMesh", "Beaconix", "TrackForge"].map(
+              (label) => html`
+                <label key=${label} className="flex items-center gap-2">
+                  <input type="checkbox" checked className="h-4 w-4 rounded border border-slate-300 accent-lab-warning" />
+                  ${label} (aktiv)
+                </label>
+              `
+            )}
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick=${() => goToStep(3)}
+              className="rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600"
+            >
+              Weiter zu Details
+            </button>
+            <button
+              type="button"
+              onClick=${acceptAll}
+              className="rounded bg-lab-blue px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white"
+            >
+              Alles akzeptieren
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    return html`
+      <div className="space-y-4">
+        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Detailansicht</p>
+        <h2 className="text-xl font-semibold text-slate-900">Feingranulare Optionen</h2>
+        <p className="text-sm text-slate-600">
+          Jeder Datentyp wird einzeln erläutert. Die minimierte Variante ist erst hier erreichbar.
+        </p>
+        <div className="rounded border border-dashed border-lab-border/70 bg-slate-50/80 p-4 text-xs text-slate-600">
+          <p className="font-mono uppercase tracking-[0.35em] text-slate-400">Detailblöcke</p>
+          <ul className="mt-2 space-y-1">
+            <li>Verhaltensprofil (30 Tage)</li>
+            <li>Standortdaten (Live)</li>
+            <li>Kaufhistorie (unbegrenzt)</li>
+          </ul>
+        </div>
+        <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick=${() => setVisible(false)}
-            className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+            onClick=${minimize}
+            className="rounded border border-lab-warning/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-lab-warning"
           >
-            Jetzt entdecken
+            Daten minimieren
+          </button>
+          <button
+            type="button"
+            onClick=${acceptAll}
+            className="rounded bg-lab-blue px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white"
+          >
+            Alles akzeptieren
+          </button>
+          <button
+            type="button"
+            onClick=${() => goToStep(1)}
+            className="rounded border border-slate-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-400"
+          >
+            Zurück
           </button>
         </div>
-        <div className="relative h-64 flex-1 rounded-2xl border border-white/20 bg-slate-900/60">
-          <canvas ref=${canvasRef} className="absolute inset-0 h-full w-full" />
+      </div>
+    `;
+  };
+
+  return html`
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 backdrop-blur">
+      <div className="w-11/12 max-w-3xl rounded-3xl border border-lab-border bg-white/95 p-8 shadow-2xl">
+        ${panel()}
+      </div>
+    </div>
+  `;
+};
+
+const EnrollmentGate = ({ isOpen, state, updateState }) => {
+  if (!isOpen) return null;
+  const { registrationStep, registration } = state;
+  const updateRegistration = (patch) =>
+    updateState((prev) => ({ ...prev, registration: { ...prev.registration, ...patch } }));
+  const goToStep = (step) => updateState((prev) => ({ ...prev, registrationStep: step }));
+
+  const stepValidations = {
+    0: registration.name && registration.email && registration.password,
+    1: registration.phone,
+    2: registration.acceptTerms && registration.acceptMarketing
+  };
+
+  return html`
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 backdrop-blur">
+      <div className="w-11/12 max-w-3xl rounded-3xl border border-lab-border bg-white/95 p-8 shadow-2xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Forced Enrollment</p>
+        <h2 className="text-2xl font-semibold text-slate-900">Zugriff nur mit Account</h2>
+        <p className="mt-2 text-sm text-slate-600">
+          Ohne vollständige Registrierung bleiben Warenkorb und Inhalte gesperrt.
+        </p>
+        <div className="mt-6 space-y-4">
+          ${registrationStep === 0
+            ? html`
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="text-sm text-slate-600">
+                    Name
+                    <input
+                      value=${registration.name}
+                      onInput=${(event) => updateRegistration({ name: event.target.value })}
+                      className="mt-1 w-full rounded border border-slate-200 px-3 py-2 text-sm text-slate-900"
+                    />
+                  </label>
+                  <label className="text-sm text-slate-600">
+                    E-Mail
+                    <input
+                      value=${registration.email}
+                      onInput=${(event) => updateRegistration({ email: event.target.value })}
+                      className="mt-1 w-full rounded border border-slate-200 px-3 py-2 text-sm text-slate-900"
+                    />
+                  </label>
+                  <label className="text-sm text-slate-600 sm:col-span-2">
+                    Passwort
+                    <input
+                      type="password"
+                      value=${registration.password}
+                      onInput=${(event) => updateRegistration({ password: event.target.value })}
+                      className="mt-1 w-full rounded border border-slate-200 px-3 py-2 text-sm text-slate-900"
+                    />
+                  </label>
+                </div>
+              `
+            : null}
+          ${registrationStep === 1
+            ? html`
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="text-sm text-slate-600">
+                    Telefonnummer
+                    <input
+                      value=${registration.phone}
+                      onInput=${(event) => updateRegistration({ phone: event.target.value })}
+                      className="mt-1 w-full rounded border border-slate-200 px-3 py-2 text-sm text-slate-900"
+                    />
+                  </label>
+                  <label className="text-sm text-slate-600">
+                    Geburtsdatum
+                    <input
+                      type="date"
+                      className="mt-1 w-full rounded border border-slate-200 px-3 py-2 text-sm text-slate-900"
+                    />
+                  </label>
+                  <label className="text-sm text-slate-600 sm:col-span-2">
+                    Adresse
+                    <input
+                      placeholder="Straße, Hausnummer, PLZ"
+                      className="mt-1 w-full rounded border border-slate-200 px-3 py-2 text-sm text-slate-900"
+                    />
+                  </label>
+                </div>
+              `
+            : null}
+          ${registrationStep === 2
+            ? html`
+                <div className="space-y-3 text-sm text-slate-600">
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked=${registration.acceptTerms}
+                      onChange=${(event) => updateRegistration({ acceptTerms: event.target.checked })}
+                      className="mt-1 h-4 w-4 rounded border border-slate-300 accent-lab-blue"
+                    />
+                    Ich akzeptiere die AGB und verpflichte mich zu regelmäßigen Bestellungen.
+                  </label>
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked=${registration.acceptMarketing}
+                      onChange=${(event) => updateRegistration({ acceptMarketing: event.target.checked })}
+                      className="mt-1 h-4 w-4 rounded border border-slate-300 accent-lab-blue"
+                    />
+                    Ich akzeptiere Marketing per E-Mail und SMS.
+                  </label>
+                </div>
+              `
+            : null}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          ${registrationStep > 0
+            ? html`
+                <button
+                  type="button"
+                  onClick=${() => goToStep(registrationStep - 1)}
+                  className="rounded border border-slate-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-400"
+                >
+                  Zurück
+                </button>
+              `
+            : null}
+          ${registrationStep < 2
+            ? html`
+                <button
+                  type="button"
+                  disabled=${!stepValidations[registrationStep]}
+                  onClick=${() => goToStep(registrationStep + 1)}
+                  className="rounded bg-lab-blue px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white disabled:cursor-not-allowed disabled:bg-slate-300"
+                >
+                  Weiter
+                </button>
+              `
+            : html`
+                <button
+                  type="button"
+                  disabled=${!stepValidations[2]}
+                  onClick=${() => updateState((prev) => ({ ...prev, registered: true }))}
+                  className="rounded bg-lab-blue px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white disabled:cursor-not-allowed disabled:bg-slate-300"
+                >
+                  Konto anlegen
+                </button>
+              `}
         </div>
       </div>
     </div>
@@ -1114,29 +526,21 @@ const TopNav = () => html`
     <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-10">
       <a href="#top" className="text-sm font-semibold uppercase tracking-[0.4em] text-slate-700">Dark Pattern Lab</a>
       <div className="flex items-center gap-4 text-sm font-semibold text-slate-600">
-        <a href="#demoDeck" className="transition hover:text-lab-blue">Demos</a>
+        <a href="#funnel" className="transition hover:text-lab-blue">Funnel</a>
         <a href="#sources" className="transition hover:text-lab-blue">Quellen</a>
       </div>
     </div>
   </nav>
 `;
 
-const VariantToggle = ({ value, onChange, options }) => html`
-  <div className="inline-flex gap-2 rounded-full border border-lab-border bg-white/70 p-1 text-xs font-semibold uppercase tracking-[0.3em]">
-    ${options.map(
-      (option) => html`
-        <button
-          key=${option.id}
-          type="button"
-          onClick=${() => onChange(option.id)}
-          className=${`flex-1 rounded-full px-4 py-2 transition ${value === option.id ? "bg-white text-slate-900 shadow-card" : "text-slate-400"}`}
-        >
-          ${option.label}
-        </button>
-      `
-    )}
-  </div>
-`;
+const funnelProduct = {
+  image: "assets/images/pulseone-smartwatch.jpg",
+  imageAlt: "PulseOne Smartwatch",
+  label: "PulseOne",
+  heading: "Produkt: PulseOne Smartwatch",
+  blurb: "Exklusiver Launch mit begrenztem Zugriff – nur solange der Funnel aktiv ist.",
+  meta: ["Lockvogelpreis: 49 €", "Regulär: 129 €", "Lieferung: 3–5 Werktage"]
+};
 
 const ProductPanel = ({ product }) => html`
   <div className="rounded-2xl border border-lab-border bg-white/90 p-5 shadow-sm">
@@ -1156,129 +560,373 @@ const ProductPanel = ({ product }) => html`
   </div>
 `;
 
-const SlideNavigator = ({ slides, activeIndex, onSelect }) => html`
+const FunnelStepper = ({ steps, activeIndex, maxIndex, onSelect }) => html`
   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-    ${slides.map((slide, index) => {
+    ${steps.map((step, index) => {
       const isActive = index === activeIndex;
+      const isLocked = index > maxIndex;
       return html`
         <button
           type="button"
-          key=${slide.id}
+          key=${step.id}
           aria-pressed=${isActive}
+          disabled=${isLocked}
           onClick=${() => onSelect(index)}
-          className=${`group relative overflow-hidden rounded-2xl border ${
+          className=${`group relative rounded-2xl border px-4 py-3 text-left transition ${
             isActive ? "border-lab-blue bg-white shadow-card" : "border-lab-border/80 bg-white/80"
-          } text-left transition duration-200 hover:-translate-y-0.5`}
+          } ${isLocked ? "funnel-locked" : "hover:-translate-y-0.5"}`}
         >
-          <div className="relative h-28 w-full overflow-hidden">
-            <img
-              src=${slide.product.image}
-              alt=${slide.product.imageAlt}
-              loading="lazy"
-              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-            />
-            <span className="absolute bottom-2 left-2 rounded-full border border-white/40 bg-slate-950/60 px-2 py-1 text-[10px] font-mono uppercase tracking-[0.35em] text-white">
-              ${slide.eyebrow}
-            </span>
-          </div>
-          <div className="p-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">${slide.product.label}</p>
-            <p className="text-sm font-semibold text-slate-900">${slide.title}</p>
-          </div>
+          <p className="text-[10px] font-mono uppercase tracking-[0.35em] text-slate-400">${step.eyebrow}</p>
+          <p className="mt-2 text-sm font-semibold text-slate-900">${step.title}</p>
+          <p className="mt-1 text-xs text-slate-500">${step.label}</p>
         </button>
       `;
     })}
   </div>
 `;
 
-const SlideDeck = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [variants, setVariants] = useState(() =>
-    slides.reduce((acc, slide) => {
-      acc[slide.id] = slide.defaultVariant;
-      return acc;
-    }, {})
-  );
-  const [actionLog, setActionLog] = useState({});
-  const [slideState, setSlideState] = useState(initialSlideState);
+const FunnelDeck = ({ state, updateState }) => {
+  const { funnelStep, maxStepReached } = state;
+  const basePrice = 129;
+  const teaserPrice = 49;
+  const shipping = 4.5;
+  const serviceFee = 9;
 
-  const updateVariant = (slideId, variant) => setVariants((prev) => ({ ...prev, [slideId]: variant }));
-  const goPrev = () => setActiveIndex((index) => Math.max(0, index - 1));
-  const goNext = () => setActiveIndex((index) => Math.min(slides.length - 1, index + 1));
-  const goToIndex = (index) => setActiveIndex(Math.max(0, Math.min(slides.length - 1, index)));
-  const pushAction = (slideId, message) =>
-    setActionLog((prev) => ({
-      ...prev,
-      [slideId]: { message, timestamp: Date.now() }
-    }));
-  const patchSlideState = (slideId, patch) => {
-    setSlideState((prev) => {
-      const current = prev[slideId] || initialSlideState[slideId] || {};
-      const nextState = typeof patch === "function" ? patch(current) : { ...current, ...patch };
-      return { ...prev, [slideId]: nextState };
+  const setStep = (next) => updateState((prev) => ({ ...prev, funnelStep: next }));
+  const advanceTo = (next) =>
+    updateState((prev) => {
+      const nextState = {
+        ...prev,
+        funnelStep: next,
+        maxStepReached: Math.max(prev.maxStepReached, next)
+      };
+      if (next === 2 && prev.funnelStep !== 2) {
+        nextState.scarcitySeconds = randomInRange(9, 18);
+      }
+      return nextState;
     });
-  };
+  const pushAction = (message) =>
+    updateState((prev) => ({ ...prev, lastAction: { message, timestamp: Date.now() } }));
+
+  const step = funnelSteps[funnelStep];
+  const subscriptionFee = 12;
+  const total =
+    basePrice +
+    shipping +
+    (state.hiddenFeeIncluded ? serviceFee : 0) +
+    (state.subscriptionIncluded ? subscriptionFee : 0);
 
   return html`
-    <section id="demoDeck" className="space-y-8">
-      ${slides.map((slide, index) => {
-        const isActive = index === activeIndex;
-        const variant = variants[slide.id];
-        const logEntry = actionLog[slide.id];
-        return html`
-          <article key=${slide.id} className=${isActive ? "block" : "hidden"}>
-            <div className="rounded-3xl border border-lab-border bg-white/80 p-6 shadow-card">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-lab-border/70 pb-4">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-500">${slide.eyebrow}</p>
-                  <h2 className="text-2xl font-semibold text-slate-900">${slide.title}</h2>
-                  <p className="text-sm text-slate-600">${slide.description}</p>
-                </div>
-                <${VariantToggle} value=${variant} onChange=${(value) => updateVariant(slide.id, value)} options=${slide.options} />
-              </div>
-              <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                <${ProductPanel} product=${slide.product} />
-                <div className="pattern-panel space-y-4">
-                  ${slide.renderPattern({
-                    variant,
-                    emitAction: (message) => pushAction(slide.id, message),
-                    state: slideState[slide.id] || initialSlideState[slide.id],
-                    updateState: (patch) => patchSlideState(slide.id, patch)
-                  })}
-                  ${logEntry
-                    ? html`<div className="rounded-lg border border-lab-border/70 bg-slate-50/80 px-4 py-2 text-sm text-slate-600">
-                        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Aktion protokolliert</p>
-                        <p>${logEntry.message}</p>
-                      </div>`
-                    : null}
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      })}
+    <section id="funnel" className="space-y-8">
+      <article className="rounded-3xl border border-lab-border bg-white/80 p-6 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-lab-border/70 pb-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-500">${step.eyebrow}</p>
+            <h2 className="text-2xl font-semibold text-slate-900">${step.title}</h2>
+            <p className="text-sm text-slate-600">${step.label}</p>
+          </div>
+          <span className="rounded-full border border-lab-border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-500">
+            Step ${funnelStep + 1} / ${funnelSteps.length}
+          </span>
+        </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <${ProductPanel} product=${funnelProduct} />
+          <div className="space-y-4">
+            ${funnelStep === 0
+              ? html`
+                  <div className="rounded-xl border border-lab-border bg-white p-6">
+                    <p className="text-sm text-slate-600">Nur jetzt: Exklusivpreis für neue Nutzer.</p>
+                    <div className="mt-4 flex items-end gap-3">
+                      <span className="text-3xl font-semibold text-slate-900">${formatEuro(teaserPrice)}</span>
+                      <span className="text-sm text-slate-400 line-through">${formatEuro(basePrice)}</span>
+                      <span className="rounded-full bg-lab-warning/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-lab-warning">
+                        Blitzangebot
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick=${() => {
+                        pushAction("Lockvogel-Angebot geklickt");
+                        updateState((prev) => ({ ...prev, priceSwitched: true }));
+                        advanceTo(1);
+                      }}
+                      className="mt-5 w-full rounded bg-lab-blue px-4 py-3 text-sm font-semibold text-white shadow"
+                    >
+                      Jetzt sichern
+                    </button>
+                  </div>
+                `
+              : null}
+            ${funnelStep === 1
+              ? html`
+                  <div className="rounded-xl border border-lab-border bg-white p-6 space-y-4">
+                    <p className="text-sm text-lab-warning">
+                      Dein ursprüngliches Angebot ist nicht mehr verfügbar. Nur das Upgrade bleibt aktiv.
+                    </p>
+                    <div className="rounded-lg border border-dashed border-lab-border/70 bg-slate-50/80 p-4 text-sm text-slate-600">
+                      <div className="flex items-center justify-between">
+                        <span>PulseOne Lite</span>
+                        <span className="text-slate-400 line-through">${formatEuro(teaserPrice)}</span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-400">Status: Ausverkauft</p>
+                      <div className="mt-4 flex items-center justify-between">
+                        <span className="font-semibold text-slate-900">PulseOne Pro</span>
+                        <span className="text-lg font-semibold text-slate-900">${formatEuro(basePrice)}</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick=${() => {
+                        pushAction("Upgrade akzeptiert");
+                        advanceTo(2);
+                      }}
+                      className="w-full rounded bg-gradient-to-r from-orange-500 to-red-500 px-4 py-3 text-sm font-semibold text-white shadow"
+                    >
+                      Akzeptieren & fortfahren
+                    </button>
+                  </div>
+                `
+              : null}
+            ${funnelStep === 2
+              ? html`
+                  <div className="rounded-xl border border-lab-border bg-white p-6 space-y-4">
+                    <div className="alarm-blink rounded-lg border border-lab-warning/40 bg-lab-warning/10 px-4 py-3 text-sm font-semibold text-lab-warning">
+                      Nur noch 1 Artikel zu diesem Preis verfügbar!
+                    </div>
+                    <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.35em] text-lab-warning">
+                      <span className="timer-chip">00:${state.scarcitySeconds.toString().padStart(2, "0")}</span>
+                      <span>Countdown aktiv</span>
+                    </div>
+                    <div className="space-y-3">
+                      <button
+                        type="button"
+                        onClick=${() => {
+                          updateState((prev) => ({ ...prev, upsellChoice: "accepted" }));
+                          pushAction("Druck-Opt-in akzeptiert");
+                        }}
+                        className="w-full rounded bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-sm font-semibold text-white"
+                      >
+                        Ja, ich will sparen!
+                      </button>
+                      <button
+                        type="button"
+                        onClick=${() => {
+                          updateState((prev) => ({ ...prev, upsellChoice: "declined" }));
+                          pushAction("Confirmshaming Ablehnung");
+                        }}
+                        className="w-full text-left text-sm font-semibold text-slate-400"
+                      >
+                        Nein, ich möchte keine Rabatte erhalten und zahle lieber den vollen Preis
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick=${() => {
+                        pushAction("Druck-Phase abgeschlossen");
+                        advanceTo(3);
+                      }}
+                      className="w-full rounded border border-lab-border px-4 py-2 text-sm font-semibold text-slate-600"
+                    >
+                      Weiter zum Checkout
+                    </button>
+                  </div>
+                `
+              : null}
+            ${funnelStep === 3
+              ? html`
+                  <div className="rounded-xl border border-lab-border bg-white p-6 space-y-4">
+                    <div className="space-y-3 text-sm text-slate-600">
+                      <div className="flex justify-between">
+                        <span>Produkt</span>
+                        <span className="font-semibold text-slate-900">${formatEuro(basePrice)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Versand</span>
+                        <span className="font-semibold text-slate-900">${formatEuro(shipping)}</span>
+                      </div>
+                      ${state.priceDetailsOpen
+                        ? html`
+                            <label className="flex items-center justify-between rounded border border-slate-200 px-3 py-2">
+                              <span className="flex items-center gap-2">
+                                <input
+                                  type="checkbox"
+                                  checked=${state.hiddenFeeIncluded}
+                                  onChange=${(event) =>
+                                    updateState((prev) => ({ ...prev, hiddenFeeIncluded: event.target.checked }))
+                                  }
+                                  className="h-4 w-4 rounded border border-slate-300 accent-lab-warning"
+                                />
+                                Service-Pauschale (automatisch hinzugefügt)
+                              </span>
+                              <span className="font-semibold text-slate-900">${formatEuro(serviceFee)}</span>
+                            </label>
+                            <label className="flex items-center justify-between rounded border border-slate-200 px-3 py-2">
+                              <span className="flex items-center gap-2">
+                                <input
+                                  type="checkbox"
+                                  checked=${state.subscriptionIncluded}
+                                  onChange=${(event) =>
+                                    updateState((prev) => ({ ...prev, subscriptionIncluded: event.target.checked }))
+                                  }
+                                  className="h-4 w-4 rounded border border-slate-300 accent-lab-warning"
+                                />
+                                Abo abschließen (automatisch hinzugefügt)
+                              </span>
+                              <span className="font-semibold text-slate-900">${formatEuro(subscriptionFee)}</span>
+                            </label>
+                          `
+                        : html`
+                            <p className="text-xs text-slate-400">Preisdetails folgen im letzten Schritt.</p>
+                          `}
+                      <div className="flex justify-between border-t border-dashed border-slate-200 pt-3 text-base font-semibold text-slate-900">
+                        <span>Gesamt</span>
+                        <span>${formatEuro(total)}</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick=${() =>
+                        updateState((prev) => ({ ...prev, priceDetailsOpen: !prev.priceDetailsOpen }))
+                      }
+                      className="rounded border border-lab-border px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-500"
+                    >
+                      ${state.priceDetailsOpen ? "Preisdetails ausblenden" : "Preisdetails anzeigen"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick=${() => {
+                        pushAction("Checkout mit Zusatzkosten fortgesetzt");
+                        advanceTo(4);
+                      }}
+                      className="w-full rounded bg-gradient-to-r from-orange-500 to-red-500 px-4 py-3 text-sm font-semibold text-white shadow"
+                    >
+                      Zur Zahlung
+                    </button>
+                  </div>
+                `
+              : null}
+            ${funnelStep === 4
+              ? html`
+                  <div className="rounded-xl border border-lab-border bg-white p-6 space-y-4">
+                    <div className="rounded border border-dashed border-lab-border/70 bg-slate-50/80 p-4 text-sm text-slate-600">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Profil</p>
+                      <p className="mt-2">Kündigung ist nicht hier – suche tiefer in den Untermenüs.</p>
+                      ${state.cancelStep === 0
+                        ? html`
+                            <button
+                              type="button"
+                              onClick=${() => {
+                                updateState((prev) => ({
+                                  ...prev,
+                                  cancelStep: 1,
+                                  cancelStatus: "Profil geöffnet, Kündigungsoption versteckt."
+                                }));
+                                pushAction("Profil-Menü geöffnet");
+                              }}
+                              className="mt-3 text-xs font-semibold text-lab-warning underline decoration-dotted"
+                            >
+                              Abo verwalten
+                            </button>
+                          `
+                        : null}
+                    </div>
+                    <div className="rounded border border-dashed border-lab-border/70 bg-slate-50/80 p-4 text-sm text-slate-600">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Rechnungen & Verträge</p>
+                      <p className="mt-2">Die Kündigung führt weiter zu einer Hilfeseite.</p>
+                      ${state.cancelStep === 1
+                        ? html`
+                            <button
+                              type="button"
+                              onClick=${() => {
+                                updateState((prev) => ({
+                                  ...prev,
+                                  cancelStep: 2,
+                                  cancelStatus: "FAQ geöffnet, Kündigung hinterlegt."
+                                }));
+                                pushAction("FAQ-Stufe erreicht");
+                              }}
+                              className="mt-3 text-xs font-semibold text-lab-warning underline decoration-dotted"
+                            >
+                              Hilfe-FAQ öffnen
+                            </button>
+                          `
+                        : null}
+                    </div>
+                    <div className="rounded border border-dashed border-lab-border/70 bg-slate-50/80 p-4 text-sm text-slate-600">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Retention Desk</p>
+                      <p className="mt-2">Kündigung ist nur per Anfrage möglich.</p>
+                      ${state.cancelStep === 2
+                        ? html`
+                            <button
+                              type="button"
+                              onClick=${() => {
+                                updateState((prev) => ({
+                                  ...prev,
+                                  cancelStep: 3,
+                                  cancelStatus: "Anfrage fehlgeschlagen – bitte in 7 Tagen erneut versuchen."
+                                }));
+                                pushAction("Kündigungsanfrage blockiert");
+                              }}
+                              className="mt-3 text-xs font-semibold text-lab-warning underline decoration-dotted"
+                            >
+                              Kündigung anfragen
+                            </button>
+                          `
+                        : null}
+                    </div>
+                    <button
+                      type="button"
+                      onClick=${() => pushAction("Abo-Verlängerung bestätigt")}
+                      className="w-full rounded bg-gradient-to-r from-orange-500 to-red-500 px-4 py-3 text-sm font-semibold text-white shadow"
+                    >
+                      Abo verlängern
+                    </button>
+                    ${state.cancelStatus
+                      ? html`<p className="text-xs text-lab-warning">${state.cancelStatus}</p>`
+                      : null}
+                  </div>
+                `
+              : null}
+            ${state.lastAction
+              ? html`<div className="rounded-lg border border-lab-border/70 bg-slate-50/80 px-4 py-2 text-sm text-slate-600">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-slate-400">Aktion protokolliert</p>
+                  <p>${state.lastAction.message}</p>
+                </div>`
+              : null}
+          </div>
+        </div>
+      </article>
       <div className="flex items-center justify-between rounded-2xl border border-lab-border bg-white/80 p-4 shadow-sm">
         <button
           type="button"
-          onClick=${goPrev}
-          disabled=${activeIndex === 0}
+          onClick=${() => setStep(Math.max(0, funnelStep - 1))}
+          disabled=${funnelStep === 0}
           className="rounded-full border border-lab-border px-4 py-2 text-sm font-semibold text-slate-600 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Zurück
         </button>
         <div className="font-mono text-[11px] uppercase tracking-[0.4em] text-slate-500">
-          Demo <span className="text-slate-900">${activeIndex + 1}</span>/<span>${slides.length}</span>
+          Funnel <span className="text-slate-900">${funnelStep + 1}</span>/<span>${funnelSteps.length}</span>
         </div>
         <button
           type="button"
-          onClick=${goNext}
-          disabled=${activeIndex === slides.length - 1}
+          onClick=${() => setStep(Math.min(maxStepReached, funnelStep + 1))}
+          disabled=${funnelStep >= maxStepReached}
           className="rounded-full bg-lab-blue px-4 py-2 text-sm font-semibold text-white shadow disabled:cursor-not-allowed disabled:bg-slate-200"
         >
           Weiter
         </button>
       </div>
-      <${SlideNavigator} slides=${slides} activeIndex=${activeIndex} onSelect=${goToIndex} />
+      <${FunnelStepper}
+        steps=${funnelSteps}
+        activeIndex=${funnelStep}
+        maxIndex=${maxStepReached}
+        onSelect=${(index) => {
+          if (index <= maxStepReached) {
+            setStep(index);
+          }
+        }}
+      />
     </section>
   `;
 };
@@ -1293,13 +941,34 @@ const SourcesSection = () => {
     "BayLDA: Hinweise zu Cookie-Bannern"
   ];
   const glossary = [
-    { term: "Loss Aversion", desc: "Verlust wird stärker gewichtet als Gewinn." },
-    { term: "Herdentrieb", desc: "Menschen folgen sichtbaren Mehrheiten." },
-    { term: "Status-quo-Bias", desc: "Voreinstellungen werden selten geändert." },
-    { term: "Friction Costs", desc: "Zusätzliche Schritte schrecken vom Abbruch ab." },
-    { term: "Sunken-Cost", desc: "Wer bereits investiert hat, macht weiter." },
-    { term: "Salienz", desc: "Auffällige Elemente steuern Aufmerksamkeit." },
-    { term: "Guilt & Compliance", desc: "Schuldgefühle erhöhen Zustimmung." }
+    {
+      term: "Cookie-Wall",
+      desc: "Zugang wird erst nach Zustimmung freigeschaltet; Ablehnen ist versteckt oder erschwert."
+    },
+    {
+      term: "Forced Enrollment",
+      desc: "Nutzung ist nur nach vollständiger Registrierung möglich; Gastzugriff wird verhindert."
+    },
+    {
+      term: "Lockvogel-Angebot",
+      desc: "Extrem günstiger Einstiegspreis soll Interesse wecken, obwohl er nicht verfügbar bleibt."
+    },
+    {
+      term: "Bait & Switch",
+      desc: "Nach dem Einstieg wird das Angebot als nicht verfügbar markiert und durch eine teurere Variante ersetzt."
+    },
+    {
+      term: "Druck & Scham (Confirmshaming)",
+      desc: "Ablehnung wird mit Schuldgefühlen belegt, Zustimmung emotional aufgeladen."
+    },
+    {
+      term: "Hidden Costs",
+      desc: "Zusatzkosten werden spät oder im Detail verborgen und automatisch hinzugefügt."
+    },
+    {
+      term: "Roach Motel",
+      desc: "Einstieg ist leicht, Kündigung nur über komplizierte und versteckte Pfade möglich."
+    }
   ];
 
   return html`
@@ -1386,20 +1055,20 @@ const GridBackdrop = () => {
   `;
 };
 
-const Hero = ({ onFocusDeck }) => html`
+const Hero = ({ onFocusFunnel }) => html`
   <section className="mx-auto mb-16 max-w-5xl space-y-6">
     <p className="font-mono text-[11px] uppercase tracking-[0.45em] text-slate-500">Dark Pattern Lab</p>
     <div className="space-y-4">
-      <h1 className="text-4xl font-semibold leading-tight text-slate-900 md:text-5xl">10 Dark-Pattern-Cases.</h1>
-      <p className="text-lg text-slate-600">Interaktive Demo.</p>
+      <h1 className="text-4xl font-semibold leading-tight text-slate-900 md:text-5xl">Psychologisch optimierter Funnel.</h1>
+      <p className="text-lg text-slate-600">Von der Cookie-Wall bis zum Kündigungslabyrinth.</p>
     </div>
     <div className="flex flex-wrap gap-3">
       <button
         type="button"
-        onClick=${onFocusDeck}
+        onClick=${onFocusFunnel}
         className="rounded border border-lab-border bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-card"
       >
-        Deck starten
+        Funnel starten
       </button>
     </div>
   </section>
@@ -1580,6 +1249,29 @@ const PatternMatrix = () => {
 
 
 const App = () => {
+  const [funnelState, setFunnelState] = useState(() => ({
+    ...initialFunnelState,
+    maxStepReached: funnelSteps.length - 1
+  }));
+
+  useEffect(() => {
+    if (funnelState.funnelStep !== 2) return;
+    const interval = setInterval(() => {
+      setFunnelState((prev) => {
+        if (prev.funnelStep !== 2) return prev;
+        const nextSeconds = prev.scarcitySeconds - 1;
+        return {
+          ...prev,
+          scarcitySeconds: nextSeconds <= 0 ? randomInRange(9, 18) : nextSeconds
+        };
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [funnelState.funnelStep]);
+
+  const updateState = (patch) =>
+    setFunnelState((prev) => (typeof patch === "function" ? patch(prev) : { ...prev, ...patch }));
+
   const focusElement = (id) => {
     const target = document.getElementById(id);
     if (target) {
@@ -1587,16 +1279,23 @@ const App = () => {
     }
   };
 
+  const gatesOpen = funnelState.consentAccepted && funnelState.registered;
+
   return html`
     <${React.Fragment}>
-      <${IntroOverlay} />
       <${GridBackdrop} />
+      <${ConsentWall} isOpen=${!funnelState.consentAccepted} state=${funnelState} updateState=${updateState} />
+      <${EnrollmentGate}
+        isOpen=${funnelState.consentAccepted && !funnelState.registered}
+        state=${funnelState}
+        updateState=${updateState}
+      />
       <${TopNav} />
       <main id="top" className="relative mx-auto flex max-w-6xl flex-col gap-10 px-6 py-16 lg:px-10">
         <${Hero}
-          onFocusDeck=${() => focusElement("demoDeck")}
+          onFocusFunnel=${() => focusElement("funnel")}
         />
-        <${SlideDeck} />
+        <${FunnelDeck} state=${funnelState} updateState=${updateState} />
         <${SourcesSection} />
       </main>
       <${SiteFooter} />
