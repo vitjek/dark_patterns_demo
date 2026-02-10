@@ -1,13 +1,15 @@
 # Dark-Pattern-Lab
 
-Eine statische, frontend-only Demo zum Thema **Dark Patterns in EU-Onlineshops**. Die Seite zeigt zwei Hauptdemos (Cookie-Banner und Mini-Checkout) sowie eine Galerie mit acht weiteren Dark-Pattern-Karten.
+Eine statische, frontend-only Demo zum Thema **Dark Patterns in EU-Onlineshops**. Die Seite inszeniert einen geführten Sales-Funnel, der Nutzer durch gezielte Reibungspunkte und psychologische Trigger zur Conversion drängt.
 
 ## Features
 
-- Cookie-Consent-Vergleich inklusive lokaler Klickzähler (Accept/Reject/Settings)
-- Mini-Checkout mit versteckten Gebühren vs. fairer Darstellung, inklusive lokaler Counter
-- Pattern-Galerie mit „Fair UX“/„Dark UX“-Toggle, Bias-Boxen und realen Produktbeispielen
-- Lineares Demo-Deck (Cookie, Checkout + 8 Patterns) mit globalen Weiter/Zurück-Buttons und Sticky-Navigation
+- Blocking Overlays: Cookie-Wall + Forced Enrollment sperren den Zugang
+- Bait-&-Switch-Logik (Lockvogelpreis → teureres Upgrade)
+- Künstliche Verknappung mit Countdown + Confirmshaming-Opt-in
+- Hidden Costs: automatisch hinzugefügte Service-Pauschale im letzten Schritt
+- Roach Motel: Kündigungslabyrinth mit versteckten Abbruchpfaden
+- Linearer Stepper mit gesperrten Schritten und Fortschrittslogik
 - Produktvisuals: Lege eigene Bilder in `assets/images/` ab und ersetze die Platzhalter-Dateien (z.B. `voltrush-sneaker.jpg`)
 - Quellen- und Glossarbereich zur schnellen Einordnung
 
@@ -23,7 +25,8 @@ Eine statische, frontend-only Demo zum Thema **Dark Patterns in EU-Onlineshops**
    - `glowskin-serum.jpg`
    - `fitplus-club.jpg`
    - `lumen-smart-home.jpg`
-3. `index.html` in einem Browser öffnen – kein Build-Schritt notwendig.
-3. Optional: Für GitHub Pages einfach das Repository veröffentlichen; die statischen Assets (`index.html`, `styles.css`, `script.js`) reichen aus.
+3. `index.html` in einem Browser öffnen – kein Build-Schritt für das JS notwendig.
+4. Optional: Wenn `src/styles/lab.css` geändert wird, `npm run build:css` ausführen.
+5. Optional: Für GitHub Pages einfach das Repository veröffentlichen; die statischen Assets (`index.html`, `styles.css`, `script.js`) reichen aus.
 
-Alle Interaktionen laufen rein im Browser; es wird lediglich `localStorage` verwendet, um die Zähler zu speichern. Ein „Reset“-Button setzt die Werte zurück.
+Alle Interaktionen laufen rein im Browser und werden ausschließlich über React State gesteuert.
